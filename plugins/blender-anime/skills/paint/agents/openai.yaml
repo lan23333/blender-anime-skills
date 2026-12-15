@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 手绘贴图"
+  short_description: "在三维模型与平铺纹理之间修正固有色、眼神、发丝、衣纹和材质分区"
+  default_prompt: "用 $blender-anime:paint 帮我在白发贴图上画出分束暗面和断开的高光带，检查接缝和远景。"

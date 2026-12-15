@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 40 40" role="img" aria-label="Blender Anime">
+  <path fill="#4859C5" d="m20 1 17 10v18L20 39 3 29V11z"/>
+  <path fill="#2f419a" d="m3 11 17 10v18L3 29Z"/>
+  <path fill="#8f9cee" d="m3 11 17 10 17-10L20 1Z"/>
+  <path stroke="white" fill="none" stroke-width="1.8" d="M12 6v19l16 9M28 6v12l-16 7m8-4v13"/>
+  <circle fill="#ff9b54" stroke="white" stroke-width="1.5" cx="28" cy="18" r="4"/>
+</svg>

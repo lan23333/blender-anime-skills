@@ -1,0 +1,46 @@
+{
+  "name": "blender-anime",
+  "version": "1.0.0",
+  "description": "Blender 二次元建模、UV、手绘、卡通渲染与动画。按操作检索中文课例，配有可编辑示例和本地脚本。",
+  "author": {
+    "name": "lan23333",
+    "url": "https://github.com/lan23333"
+  },
+  "homepage": "https://github.com/lan23333/blender-anime-skills",
+  "repository": "https://github.com/lan23333/blender-anime-skills",
+  "keywords": [
+    "blender",
+    "anime",
+    "modeling",
+    "toon-shading",
+    "npr",
+    "codex",
+    "中文",
+    "二次元建模"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Blender 二次元实操",
+    "shortDescription": "检索建模课例，制作角色、手绘贴图和卡通材质",
+    "longDescription": "从原画和已有模型出发，按目标选择八个专项技能。可定位 397 个分 P 中的操作片段，对照网格变化，检查发束、衣褶、UV 和脸部阴影。内含离线交互目录、发束和裙褶示例、着色节点库及可选的本地脚本。",
+    "developerName": "lan23333",
+    "category": "Creativity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/lan23333/blender-anime-skills",
+    "supportURL": "https://github.com/lan23333/blender-anime-skills/issues",
+    "defaultPrompt": [
+      "查火花直播里的裙褶操作，标出选面、压褶和清理底面的时间。",
+      "按这张参考图分析发束层次，说明怎样调截面和倾斜。",
+      "检查我的模型为什么画一侧时另一边也变色。"
+    ],
+    "brandColor": "#4154B7",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "screenshots": [
+      "./assets/catalog.png"
+    ]
+  }
+}

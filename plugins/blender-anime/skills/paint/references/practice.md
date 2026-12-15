@@ -1,0 +1,34 @@
+# 手绘贴图 · 28 组练习
+
+每行是一道从课堂观察改编的独立练习，左列列出相近的分 P。按手边模型挑一行即可。练习中的数值、命令组合和排错方法用于复现和举一反三，不表示视频逐键照此执行。观察与分段时间见[原片定位表](lessons.md)。
+
+| 课号与收录 | 课题 | 怎么练 | 做完查哪里 |
+| --- | --- | --- | --- |
+| [01 P27](https://www.bilibili.com/video/BV1P3E96gE9A/?p=27) · [02 P7](https://www.bilibili.com/video/BV1Uon76SE4b/?p=7) · [21 P42](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=42) | 系统课 · Doro 绘制与渲染 | 在浅色头发上顺主弧画一块暗色，向发尖逐渐收细。给结心下方加短影，再放大眼片修椭圆外缘，最后加腮红。 | 隐藏网格缩小到头像大小。若头发比眼睛抢眼，先降低内部暗线对比，保留主轮廓。 |
+| [01 P36](https://www.bilibili.com/video/BV1P3E96gE9A/?p=36) · [21 P51](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=51) | 系统课 · 菲比 贴图一 | 保留一个公共肤色层，对照两套表情逐一画眼白、瞳孔和眉毛。张口先铺暗红底，下面加舌色，上沿留暗。 | 交替显示两套表情。惊讶感不足先调露白与眉高，嘴像贴纸时检查上下两层明暗。 |
+| [01 P37](https://www.bilibili.com/video/BV1P3E96gE9A/?p=37) · [21 P52](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=52) | 系统课 · 菲比 贴图二 | 先分开白衣和深领，在三维上定滚边起止点，平面修线宽。分层画领巾标记，再给折面星饰分亮暗。 | 前后转动找断边。过缝错位时先在三维两边补定位点，再回平面顺线。 |
+| [01 P38](https://www.bilibili.com/video/BV1P3E96gE9A/?p=38) · [21 P53](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=53) | 系统课 · 菲比 贴图三 | 先给浅发壳内层铺暖暗色，沿大束交界把暗形收到发尖。头顶分段画横向亮带，外轮廓保留底色。 | 关网格看背面，能分开大束即可。亮带像头箍时按发流错开高度，暗沟过粗就收窄尾部。 |
+| [01 P47](https://www.bilibili.com/video/BV1P3E96gE9A/?p=47) | 系统课 · 管理员 脸部绘制 | 铺肤色后用线框定位上睫毛和鼻口。给虹膜上方留深灰，底部画一块低饱和浅色，再叠小亮点。 | 关线框、带回帽檐看双眼。左右反光不能暗示相反光向，浅色也不要挤掉瞳孔。 |
+| [01 P48](https://www.bilibili.com/video/BV1P3E96gE9A/?p=48) · [21 P60](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=60) | 系统课 · 管理员 头发绘制 | 暂时隐藏头罩，给齐刘海铺底。沿发丝走向勾几条末端收尖的线，再恢复帽子，单独铺帽嘴下的连续投影带。 | 转到鬓角核对投影是否越界。阴影弄脏发尖时把大投影与束间暗线分层修。 |
+| [01 P49](https://www.bilibili.com/video/BV1P3E96gE9A/?p=49) · [21 P61](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=61) | 系统课 · 管理员 外套绘制 | 先定深色外套与白腹部的交界，在白色侧缘刷灰紫弧面。头罩眼圈用两次套色修粗细，脚掌分亮黄和橙色。 | 关掉灯光看纯色图，白肚皮要保持完整。翻到底面，检查脚掌分色线有没有断在侧缝。 |
+| [01 P50](https://www.bilibili.com/video/BV1P3E96gE9A/?p=50) · [21 P62](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=62) | 系统课 · 管理员 散件绘制 | 给颈环上下边各加一条窄色带，按截面画扣环的亮暗断口。按钮压暗下缘，发卡另画深蓝侧面和瓣线。 | 缩小观察亮点能否区别金属和布。若像白噪点，删掉零散装饰，只留随截面转折的一组。 |
+| [01 P70](https://www.bilibili.com/video/BV1P3E96gE9A/?p=70) · [04 P20](https://www.bilibili.com/video/BV1Dkja6SEdK/?p=20) · [21 P82](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=82) | 系统课 · 火花 铺固有色 | 先给帽檐、表盘、头发和衣身分别填色，暂时隐藏挡住领口的发束。到平面图检查缝边，再回三维补内侧。 | 用临时深背景查白漏缝。图层填色后若相邻区域也变，先排查选择范围和共享 UV。 |
+| [01 P71](https://www.bilibili.com/video/BV1P3E96gE9A/?p=71) · [04 P21](https://www.bilibili.com/video/BV1Dkja6SEdK/?p=21) · [21 P83](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=83) | 系统课 · 火花 脸部绘制 | 把睫毛、虹膜、眼周拆层。用深色压住上眼睑下方，向虹膜下部提亮，再加瞳孔、内圈和小反光，嘴角渐隐。 | 先关反光看眼神朝向。再恢复睫毛，检查是否盖掉虹膜最亮处，最后看头像尺寸的小图。 |
+| [01 P72](https://www.bilibili.com/video/BV1P3E96gE9A/?p=72) · [04 P22](https://www.bilibili.com/video/BV1Dkja6SEdK/?p=22) · [21 P84](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=84) | 系统课 · 火花 礼帽和钟面绘制 | 给帽冠铺一条沿弧度变宽的亮带。蝴蝶结的放射纹从结心向外画，表盘用白底和两档金边，耳内保留细白边。 | 斜转帽子检查亮带过缝的位置，钟面糊成一团就先拉开白底与金边的明度。 |
+| [01 P73](https://www.bilibili.com/video/BV1P3E96gE9A/?p=73) · [21 P85](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=85) | 系统课 · 火花 白发暗形与红挑染 | 给白发接触脸颊处叠浅粉，背侧长束用灰紫压暗内层。打开线框，沿一束从辫根到中段画收尖的红挑染。 | 关线框看背面与侧脸。先保住大片白色，红线断在缝上时在三维视图跨缝补笔。 |
+| [01 P74](https://www.bilibili.com/video/BV1P3E96gE9A/?p=74) · [04 P23](https://www.bilibili.com/video/BV1Dkja6SEdK/?p=23) · [21 P86](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=86) | 系统课 · 火花 头发勾线与辫节 | 从发旋顺着分束先画主线。隐藏未画的层，只在遮住下一束的位置加深，编发每次交替时把线收到凹处。 | 隔离一根长马尾从根看到尖。线条若像等宽绳子，逐段收细，交叉处保留断笔。 |
+| [01 P75](https://www.bilibili.com/video/BV1P3E96gE9A/?p=75) · [04 P24](https://www.bilibili.com/video/BV1Dkja6SEdK/?p=24) · [21 P87](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=87) | 系统课 · 火花 上衣绘制与袖面菱格 | 把前襟、深红领和白边分层。先锁颈下阴影和裸肩边界，再转到袖背画大菱形，最后加局部图案。 | 旋转检查菱形跨袖侧的连接。白边在弯处变粗时，先在三维标两条界线再回平面修宽。 |
+| [01 P76](https://www.bilibili.com/video/BV1P3E96gE9A/?p=76) · [04 P25](https://www.bilibili.com/video/BV1Dkja6SEdK/?p=25) · [21 P88](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=88) | 系统课 · 火花 腰带、金属扣与背纹 | 先用一个黑菱格定腰带节奏，再把领边图样排到两端。给金色铃铛与扣环分冷暗面、暖亮面和少量高亮。 | 对比平铺图和穿在身上的效果。边带首尾若差半个花纹，先重算整段间距。 |
+| [01 P77](https://www.bilibili.com/video/BV1P3E96gE9A/?p=77) · [21 P89](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=89) | 系统课 · 火花 裙褶绘制与花边暗底 | 在相邻两褶内侧各画一条灰紫窄影，向上收成三角形。平铺检查方向，再沿下摆转一圈，最后补围裙的大折线。 | 关闭光影节点看固有色。若折层忽然反向，先在 3D 上核对哪一片盖在上面。 |
+| [01 P78](https://www.bilibili.com/video/BV1P3E96gE9A/?p=78) · [21 P90](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=90) | 系统课 · 火花 裙上结带和布偶绘制 | 给腰结中央压出两道向外渐浅的蓝影，挂件口鼻和耳内用粉紫转折。另层画红绳，最后合回白裙。 | 缩到全身图，挂件、蓝结和绳子仍应分层。若绳子像切进挂件，先校对接触影位置。 |
+| [01 P79](https://www.bilibili.com/video/BV1P3E96gE9A/?p=79) · [21 P91](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=91) | 系统课 · 火花 腿带与靴面绘制 | 在腿带扣上按折面分金色明暗，分别画靴底、鞋身和鞋带。在鞋头弧面留一段短亮边，靴侧收一笔折痕。 | 开关网格比较膝盖与腿带的高度。转到外侧检查亮边是否断在接缝或跨到鞋底。 |
+| [09 P1](https://www.bilibili.com/video/BV1QbeG66Epq/?p=1) | 爻光绘制 · BP 衣纹、装饰和投射 | 并排打开三维和 UV，给衣片加可关的白色网格辅助层。正面先投射一半纹饰，回平面修另一半与跨缝处，再导回 Blender。 | 隐藏网格并绕到背面查误投。若花纹歪斜，先核对视角和目标岛，再局部重画。 |
+| [18 P1](https://www.bilibili.com/video/BV1ef1NzTEGY/?p=1) | 鲸鱼娘 · 画蓝色虹膜和下缘反光 | 把深蓝虹膜、瞳孔和睫毛分层，虹膜下缘堆两档浅蓝，贴近上睑保留冷紫反光。软笔刷只扫过要过渡的内侧。 | 缩小看瞳孔和上睑是否分开。若像玻璃球整圈发亮，压暗上缘，只留少量高光点。 |
+| [19 P1](https://www.bilibili.com/video/BV1ov1QzuEQx/?p=1) | 林珑 · 眼睫、瞳孔、蒙版与腮红 | 平面视图先用蒙版限住瞳孔和虹膜，回三维校眼神。调绿色亮区，细修睫毛末端，再把腮红铺在眼下向外渐淡。 | 两个窗口交替看，遮住高光检查视线。若脸部像有硬色块，先核蒙版边缘和图层强度。 |
+| [24 P4](https://www.bilibili.com/video/BV1assr6eEDR/?p=4) · [21 P35](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=35) | 小猪妖 · 手绘贴图 | 分层铺肤色、围巾、腰带与裤装，在侧面修口鼻下缘。围巾压结处加短影，裤脚转折加窄暗色，最后补手指间隙。 | 旋转到背侧看腰带是否断开。关掉线框后鼻孔仍要分得清，暗线不能连成一团。 |
+| [28 P5](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=5) | 可琳渲染 · ILM 分通道 | 压暗一份底色作参照，在不同通道各画一个限定区域。关参考，用分离颜色节点分别把 R、G、B 接到可预览输出。 | 写下各通道白区的含义，逐个核对。若一笔影响三个通道，检查当前通道、图层与导出模式。 |
+| [29 P7](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=7) · [21 P24](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=24) | 猫猫糕 · BodyPaint 笔刷 | 在 BodyPaint 开一个临时层，先在平面测试笔宽，再从顶视向相邻两瓣刷一笔跨缝线。转侧面和底面看投射结果。 | 笔迹应跨过预期接缝，背面没有多一条。若出现串色，限制投射范围或隐藏背件，再撤掉测试层。 |
+| [29 P8](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=8) · [21 P25](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=25) | 猫猫糕 · 底色与眼睛 | 依线框分出主体、底座与顶瓣。沿圆底画一条青色窄带，眼睛先铺深底，沿外圈从深蓝过渡到亮青，最后给瓣间加浅影。 | 关线框看两个眼圈粗细。若青边在侧面断开，检查接缝扩边和 UV 岛的方向。 |
+| [29 P9](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=9) · [21 P26](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=26) | 猫猫糕 · 花纹与金线 | 先在顶瓣画三条由深到浅的短金线，再将侧壁横带边缘拉齐。深色底面用点定弧线转折，最后补金线连接。 | 旋转检查条带首尾高度。点被拉成椭圆时先核对岛的拉伸，再在三维上修圆。 |
+| [29 P10](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=10) · [21 P27](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=27) | 猫猫糕 · 红色叶形 | 用一块平涂红色定叶形，先画尖端和缺口，再补中心与叶柄。沿底盘亮带检查叶片方向，放大修边后缩回原尺寸。 | 远景仍能认出各瓣。若叶尖被截断，检查边缘余量与投射范围，避免笔迹落到相邻岛。 |
+| [29 P11](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=11) · [21 P28](https://www.bilibili.com/video/BV1DFuE6tEqU/?p=28) | 猫猫糕 · 材质 ID | 复用底色图层选区，另建一张同尺寸灰度图。按不同材质逐区填入可区分的灰阶，列出对照表，单独保存。 | 关闭底色和辅助线，只应看到平坦灰区。按数据图读入，以区间分离边界，避免依赖浮点精确相等。 |

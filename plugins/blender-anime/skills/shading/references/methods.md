@@ -1,0 +1,65 @@
+# 卡通渲染 · 逐课操作和判断
+
+用课号查找。中栏按画面和讲解还原操作先后，右栏给出迁移到新文件时的判断。课号是比照版本的原片，重收录版的时间可能不同。按分 P 回看原操作，见[本专题课例](lessons.md)。
+
+## 01 系统课
+
+| 课号与部位 | 课中操作顺序 | 用在新文件时 |
+| --- | --- | --- |
+| [01 P16](https://www.bilibili.com/video/BV1P3E96gE9A/?p=16) 着色界面和材质 [添加节点 01:23](https://www.bilibili.com/video/BV1P3E96gE9A/?p=16&t=83) · [新建球体材质 03:40](https://www.bilibili.com/video/BV1P3E96gE9A/?p=16&t=220) · [高光宽度 04:06](https://www.bilibili.com/video/BV1P3E96gE9A/?p=16&t=246) | 进入着色工作区，上方切视口预览，下方添加和删除测试节点，右侧找材质属性。换到没有材质的球体新建材质，改变粗糙度，观察球面高光从宽到集中的变化。 | 节点区空白先查选择对象和材质，节点存在却看不到效果再查视口模式、输出接线和照明。 |
+| [01 P18](https://www.bilibili.com/video/BV1P3E96gE9A/?p=18) 相机和出图 [相机框 02:35](https://www.bilibili.com/video/BV1P3E96gE9A/?p=18&t=155) · [设置尺寸出图 05:13](https://www.bilibili.com/video/BV1P3E96gE9A/?p=18&t=313) · [另存图像 06:09](https://www.bilibili.com/video/BV1P3E96gE9A/?p=18&t=369) | 打开已有角色场景，加相机进入取景框，移动推近并调整画幅，从全身改成近景。再到输出属性设像素尺寸，渲染静帧，在结果窗口用图像菜单另存。 | 先锁定最终宽高比再定角色占幅。画面只在某个视图里对时要确认自己在活动相机里，渲染结果还要另存为图像。 |
+| [01 P39](https://www.bilibili.com/video/BV1P3E96gE9A/?p=39) 菲比 渲染 [相机定线宽 21:04](https://www.bilibili.com/video/BV1P3E96gE9A/?p=39&t=1264) · [三视排版 33:54](https://www.bilibili.com/video/BV1P3E96gE9A/?p=39&t=2034) · [换表情出图 43:44](https://www.bilibili.com/video/BV1P3E96gE9A/?p=39&t=2624) | 按部位复制材质并换入各自贴图，切回二维分离出需要单控的区域。进入相机视图调描边，再到衣带相交位置修局部。复制摆出正侧背三视，比较透明与带背景的输出。最后只留一个角色，替换表情逐张渲染。 | 要比较整套表情时锁定相机和灯光，只换可见的眼嘴组合，每张输出后核对文件名、背景与旧表情是否彻底隐藏。 |
+| [01 P51](https://www.bilibili.com/video/BV1P3E96gE9A/?p=51) 管理员 成品渲染 [底图回读 01:55](https://www.bilibili.com/video/BV1P3E96gE9A/?p=51&t=115) · [眼周去重复线 07:16](https://www.bilibili.com/video/BV1P3E96gE9A/?p=51&t=436) | 着色窗口里把检查 UV 的测试图换成绘制图，恢复分件显示。调整整体明暗与白色边缘光，切到相机查黑色轮廓。在已经画好眼线的部位减少重复描边，再带背景看完整角色。 | 先单独关边缘光，再关描边，确认多出来的是亮线还是暗线。眼周只改重复的位置，保住头套和翅膀在远景中的外轮廓。 |
+| [01 P80](https://www.bilibili.com/video/BV1P3E96gE9A/?p=80) 火花 分区遮罩与描边渲染 [帽饰遮罩 10:20](https://www.bilibili.com/video/BV1P3E96gE9A/?p=80&t=620) · [主亮带 24:11](https://www.bilibili.com/video/BV1P3E96gE9A/?p=80&t=1451) · [高光回读 43:12](https://www.bilibili.com/video/BV1P3E96gE9A/?p=80&t=2592) · [减局部描边 53:11](https://www.bilibili.com/video/BV1P3E96gE9A/?p=80&t=3191) | 回 Blender 分部位接贴图和预设，调整脸与白发的受光。到绘图软件把帽饰、金属扣、皮质区域单独输出黑白图，头发高光又回到模型上定位、拆成碎亮片。重新载入后设相机和外壳描边，逐处减掉交叉黑线再渲染。 | 一张底图上有多类材质时，先单看遮罩，确认影响的是皮革还是金属。最后从相机看刘海与眼皮交界，局部减描边权重优先于全局改粗细。 |
+| [01 P101](https://www.bilibili.com/video/BV1P3E96gE9A/?p=101) 安魂曲 渲染 [高光遮罩 20:40](https://www.bilibili.com/video/BV1P3E96gE9A/?p=101&t=1240) · [脸部边缘光 46:15](https://www.bilibili.com/video/BV1P3E96gE9A/?p=101&t=2775) · [眼周局部去线 52:54](https://www.bilibili.com/video/BV1P3E96gE9A/?p=101&t=3174) | 在已有贴图的模型上重配材质，分头发和衣物接图。调边缘光宽度，把头发遮罩接到高光输入，转视角看袜面纹理。面部关掉透过来的边缘光，半透片和眼球单独排除描边。 | 眼周线太重先分开检查贴图、背面轮廓和透明片，确认来源再局部去线。整个人物缩小后看一次头发高光与眼睛有没有争夺焦点。 |
+
+## 24 小猪妖
+
+| 课号与部位 | 课中操作顺序 | 用在新文件时 |
+| --- | --- | --- |
+| [24 P5](https://www.bilibili.com/video/BV1assr6eEDR/?p=5) 小猪妖 渲染 [三面排开 11:55](https://www.bilibili.com/video/BV1assr6eEDR/?p=5&t=715) · [腰带边线 21:31](https://www.bilibili.com/video/BV1assr6eEDR/?p=5&t=1291) · [回贴图修色 28:46](https://www.bilibili.com/video/BV1assr6eEDR/?p=5&t=1726) · [成图复核 35:57](https://www.bilibili.com/video/BV1assr6eEDR/?p=5&t=2157) | 从上好色的模型检查手绘，分别处理布料与小块金属，转光看明暗。排出正侧背三份，加描边后查领口与腰带。发现不顺的阴影再切回平面贴图补色，回 Blender 看三面成图。 | 三视图只在一侧出错，先分清是视角、光照还是贴图接缝。回绘图软件修时确认改的是材质实际引用的文件，保存后重载。 |
+
+## 25 爻光渲染
+
+| 课号与部位 | 课中操作顺序 | 用在新文件时 |
+| --- | --- | --- |
+| [25 P1](https://www.bilibili.com/video/BV1W3WT6HEiw/?p=1) 短课，按部位调明暗、眼白和描边 | 用预设插件调出卡通材质面板，先核对底色，再按部位定亮、中、暗三档。同一张黑白图分别控制三档里的皮肤和衣物，局部复查眼白、发梢轮廓，最后定背景出图。 | 没有同款插件时按节点功能重建。混合两套颜色的三处遮罩要保持同向，转光看交界，防止只有暗面串色。 |
+
+## 28 可琳渲染
+
+| 课号与部位 | 课中操作顺序 | 用在新文件时 |
+| --- | --- | --- |
+| [28 P1](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=1) 渲染导读 | 在成品角色和简模之间切换，依次展示光照分区、边缘光、高光控制、脸部阈值和轮廓变化。节点分解从 P5 开始，后面再回角色实战。 | 先判断要控制的是受光方向、某个材质区域还是外轮廓。只关掉可疑的那一支再比较，避免几个效果叠在一起时误判。 |
+| [28 P6](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=6) 兰伯特光照 [初始方向 03:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=6&t=200) · [旋转驱动 04:35](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=6&t=275) · [点积预览 05:55](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=6&t=355) | 在猴头新建材质，先不接底色。合并 XYZ 给出初始方向，另一组接欧拉旋转，分别把日光的三个旋转分量驱动到对应输入。先输出方向颜色，再与表面法线做点积，转光看黑白交界。 | 先让光向单独变色，分轴转动排除驱动接错。方向对、明暗反时查入射方向正负和法线空间，别先去反转底图。 |
+| [28 P7](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=7) 半兰伯特光照 [亮部超范围 00:35](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=7&t=35) · [过渡带 01:55](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=7&t=115) · [抬暗部 02:25](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=7&t=145) | 接在点积后，除法控制明暗交界的宽度，加法移动边界。试大数值看到亮区过曝，补钳制到零至一，收窄过渡，再用乘加抬起暗部。转动光向检查暗区仍有层次。 | 先分开调带宽、位置、暗部下限。除数不能为零。若只有灰度在变、阴影边界没动，确认调的是钳制前还是之后。 |
+| [28 P8](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=8) Ramp 采样 [渐变采样 00:40](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=8&t=40) · [增添中间色 02:35](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=8&t=155) | 测试物没有贴图，用 RGB 代替底色。把上节结果送进渐变纹理，再驱动颜色渐变的系数，先看黑白。用正片叠底合入底色，移动色标并加中间色，观察侧脸色带。 | 先看标量是否完整走过暗到亮，再决定色标位置。若亮面也整体变暗，检查最亮一档的颜色与混合系数。 |
+| [28 P9](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=9) 环境遮蔽 AO [隔离凹部 01:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=9&t=80) · [上色后看眉骨 02:25](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=9&t=145) | 先把环境光遮蔽单独输出，放大眉骨和耳窝。用颜色渐变约束受影响的范围，反转黑白后接到正片叠底系数，给凹部另选暗色，切回整体复查。 | AO 的白区常代表较开阔的地方。想只给凹处加暗，先看混合系数亮在什么位置。整张脸发灰就检查反向和范围。 |
+| [28 P10](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=10) 轮廓光 [黑底看边 00:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=10&t=20) · [混合软硬两路 02:00](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=10&t=120) · [接回主色 04:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=10&t=260) | 输出菲涅耳看黑底边缘亮度，用伽马和两条颜色渐变分别控制窄亮边与柔和过渡，混合两路。把边缘效果接回主色，再核对前面 AO 的叠加次序。 | 轮廓光跟视角变化。先关描边验证亮边自身的宽度，再把 AO 加回去。若眼窝也发白，缩小边光范围并限制作用部位。 |
+| [28 P11](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=11) MatCap 金属 [反射坐标 02:50](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=11&t=170) · [亮带范围 07:10](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=11&t=430) · [金属开关 10:50](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=11&t=650) | 读入圆形反射图，将法线转到相机空间并映射到图像。单独看猴头反射，调整亮带位置、范围和强度，用 RGB 曲线修金属对比。并回主色后拿混合系数当开关。 | 转视角时反射要发生相应变化。图像像贴纸一样锁死在 UV 上，先查坐标来源。测试完成后用金属遮罩限制区域。 |
+| [28 P12](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=12) 固定阴影 [固定暗部颜色 01:15](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=12&t=75) | 先直接预览黑底上的固定阴影图。复制已有的正片叠底，把原颜色保留在一路，图像控制作用区域，另一路改暗部颜色。改动混合强度，对照阴影出现的位置。 | 固定影跟着纹理走，适合接触缝或始终压在下面的层次。切换灯光看固定影能否与动态暗部区分，别把两层都压黑。 |
+| [28 P13](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=13) 头发高光 [亮条边界 03:30](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=13&t=210) · [高光着色 05:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=13&t=320) · [反转受光范围 08:05](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=13&t=485) | 另加平滑球体与猴头共享测试材质。复用金属分支的坐标，结合发丝形状图与视角遮罩，从白色条纹开始调色、明度和边缘衰减。接回主色后发现亮暗侧颠倒，再反转控制系数。 | 条纹形状错先修图像和 UV，整束亮在背面才查受光系数的黑白方向。分别看两张遮罩比一起拖颜色更快。 |
+| [28 P14](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=14) 发光 [单独输出 00:35](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=14&t=35) · [比较亮度 01:30](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=14&t=90) | 先把自发光单独连到输出，观察测试物变成均匀亮面。复制颜色混合分支，把前面的颜色和发光色接入，来回调系数看启用与关闭的差别，结束前先关掉。 | 发光区域靠遮罩限制。自发光本身、画面泛光和照亮周围是三件事，分开排查，不要把发光强度拉满去追一圈晕光。 |
+| [28 P15](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=15) 脸影分段绘制 [侧边窄弧 00:55](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=15&t=55) · [推进到鼻梁 01:30](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=15&t=90) · [按顺序导出 03:40](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=15&t=220) | 在面部 UV 线稿下铺黑底，按光从一侧扫到另一侧的顺序画多张遮罩。第一张只露窄弧，随后让白区越过眼眶与鼻梁，直到覆盖整脸。关线稿，每张按顺序单独存。 | 所有图要共用同一套 UV、尺寸和方向。把相邻白区叠看，若某处先亮后灭又亮，合成单阈值图会丢掉一段变化。 |
+| [28 P16](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=16) SDF 图生成 | 把按方向排好的黑白文件放到外部生成器的输入位置，检查名称顺序。画面里运行的是该工具的批处理，输出灰度图供下一节在 Blender 里验证。 | 先确认生成器要求的命名与位深，再保存原始分层和遮罩。拿到灰度图后先扫阈值看顺序，不能只凭缩略图判断生成成功。 |
+| [28 P17](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=17) 阈值比较 [直接看灰度 01:05](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=17&t=65) · [手调阈值 02:15](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=17&t=135) | 放一张朝正面的平面，把上节生成的灰度图直接输出。接上 UV 和映射，在图像后加“大于”运算。拨动阈值，把连续灰度切成一张张黑白明暗形状。 | 先扫几个固定值，核对鼻影该在哪一步出现。如果全程几乎不变，依次查 UV 层、数据色彩空间、图像取值范围和比较方向。 |
+| [28 P18](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=18) 光照方向 [正向基准 02:35](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=18&t=155) · [乘加接入阈值 04:30](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=18&t=270) | 把灯光的欧拉旋转分别接给方向向量，再做归一化。另建一条正面方向，取两者点积，经乘加转换为比较阈值，接到上节“大于”节点下端。转动光向，观察平面上的白区宽度。 | 模型朝向不同不能照搬示范轴。先拿正光、侧光、背光测阈值是否单调，再处理左右翻面。缩放物体不该改变光照分区。 |
+| [28 P19](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=19) 反向采样 [反向采样 02:40](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=19&t=160) · [补回光向连线 03:28](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=19&t=208) · [混合阴影颜色 04:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=19&t=260) | 复制方向计算分支，改成判断光从哪边来。混合两组缩放向量让贴图正向或反向采样。试转光发现效果不动，补上归一化光向到点积的连接，转光确认后再混合底色和阴影色。 | 左右始终落在同侧先查切换系数有没有变化。系数会动但边界漂走，查镜像中心和图像延拓模式。只有明暗反了才翻转比较结果。 |
+| [28 P20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=20) 描边扩展示范 [试描边 01:35](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=20&t=95) · [轮廓厚度和颜色 02:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=20&t=140) | 在偏好设置中从压缩包载入课中使用的描边扩展。选择测试模型，从侧栏生成外轮廓，在修改器属性里改厚度，再切到描边材质换颜色。 | 没有相同扩展可用已有轮廓壳或材质方案复现。先确认模型缩放和相机距离，再逐件定线宽，不要按旧界面上的像素观感硬套数值。 |
+| [28 P21](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=21) ILM 实战一 [原贴图检查 02:50](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=21&t=170) · [节点打组 04:15](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=21&t=255) · [分件比较 14:15](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=21&t=855) | 将 FBX 导入场景，先在衣服上直接显示原有贴图。把带测试材质的猴头复制到新场景，将相关节点成组，接回衣片输入，转光确认。再分件处理裙摆、袖口、头发和配饰。 | 新场景先试一件。检查 UV 名、贴图路径、光向控制对象和色彩管理，再把共用逻辑交给一个组，部位差异留在组外。 |
+| [28 P22](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=22) ILM 实战二 [彩色通道 01:45](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=22&t=105) · [红路金属点 02:15](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=22&t=135) · [绿路固定影 05:25](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=22&t=325) | 在裙子材质里先直出彩色 ILM，拆出红通道看金属点，把这路接到金属混合系数，调亮度和偏色。随后单看绿色信息对应的裙褶，把它送到固定影分支。 | 把一整张彩色 ILM 直接当系数会串区。先查红路白点有没有落在扣件上，绿路白块有没有贴住设计的暗褶，再恢复最终材质。 |
+| [28 P23](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=23) SDF 实战 [脸部输入 01:55](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=23&t=115) · [查共用材质 03:20](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=23&t=200) · [分开脸与身体 04:50](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=23&t=290) | 把平面上通过测试的脸影节点打组，带入角色文件，接底色、暗色和正确的 UV。转动脸部控制器发现身体也被影响，随后单独处理脸与身体的材质，再看颈部和脸侧过渡。 | 脸影跑到身体时查共用的材质槽与输入。分开之前确认两处要复用的是哪一张颜色图，分开后保留一致的主光方向。 |
+| [28 P24](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=24) 描边权重 [头发局部减权 01:44](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=24&t=104) · [用UV限选眼白 03:57](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=24&t=237) · [眼眶选边 04:50](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=24&t=290) | 先给衣服设描边颜色和宽度，再选头发的描边顶点组，移除多余线条对应的点。眼白与脸连在一起，改用 UV 边界限制关联选择，沿眼眶检查一圈，局部去线再看全脸。 | 已有眼线又多一圈黑边时，先关轮廓确认来源。若只需局部关闭，就改描边组里的选点，不要误删眼球面或改动骨骼权重。 |
+| [28 P25](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=25) 相机 [方块取景 03:00](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=25&t=180) · [三视构图 04:50](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=25&t=290) · [正交范围 06:35](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=25&t=395) | 先用方块示范相机转向、进入取景框和修改位置。换到三个角色并排的场景，切换透视与正交，观察边缘人物大小，再调构图，把脚底和头顶放回安全范围。 | 需要比较三面的比例时让三个模型共用基准线和尺度。透视一侧显大时先查相机角度和距离，再决定是否切正交。 |
+| [28 P26](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=26) 尺寸与出图 [颜色通道 02:25](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=26&t=145) · [查看结果 04:45](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=26&t=285) · [另存文件 05:45](https://www.bilibili.com/video/BV1vxaV6yEQj/?p=26&t=345) | 用已有三视图设输出像素和百分比，讲静帧与动画的路径、格式、颜色通道。检查画幅和地面反射，执行渲染，在结果窗口放大检查，再通过图像菜单保存静帧。 | 交付透明图要同时检查背景和支持透明的输出格式。静帧渲染结束后确认磁盘上有实际文件，动画先核对输出目录和帧范围。 |
+
+## 29 猫猫糕
+
+| 课号与部位 | 课中操作顺序 | 用在新文件时 |
+| --- | --- | --- |
+| [29 P12](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=12) 猫猫糕 材质与发光 [按ID调光 03:55](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=12&t=235) · [亮带 08:40](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=12&t=520) · [背景回看 12:15](https://www.bilibili.com/video/BV1RTeB6DEWL/?p=12&t=735) | 撤下棋盘格，接底色图，在顶侧视图调整光向。把上节的灰度 ID 接到分区控制，给不同材料单独试明暗偏色，底座窄带和眼部提亮。最后接背景图比较远景。 | 先在零发光下核对五档分区有没有串色，再逐个开亮环和眼睛。若底座成一片白，先查识别到的灰阶和高亮范围。 |
+
+## 30 海藻偷偷
+
+| 课号与部位 | 课中操作顺序 | 用在新文件时 |
+| --- | --- | --- |
+| [30 P4](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4) 材质与三视图 [半透明灰度 02:45](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4&t=165) · [接入Alpha 06:45](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4&t=405) · [背景下回看透明度 08:20](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4&t=500) · [眼睛单独分离 10:06](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4&t=606) · [共用材质 10:25](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4&t=625) · [单调蓝光 10:59](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4&t=659) · [并排三视图 16:46](https://www.bilibili.com/video/BV1QGkWz6Ewk/?p=4&t=1006) | 从底图取需要透出的轮廓，在 Alpha 通道填中灰保留半透明，连同颜色一起输出 32 位 TGA。回 Blender 接卡通材质和 Alpha。双眼原来与身体共材质，编辑模式选关联并分离，独立调蓝光。主体和眼一起复制旋转，排三个角度再换背景。 | 透明区全消失先看遮罩是不是纯黑。只要眼睛发光就确认材质独立，复制三视图前检查眼、壳和外缘层是否会一起转。 |

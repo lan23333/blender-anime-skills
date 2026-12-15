@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender 角色与五官"
+  short_description: "对齐三视图，调整头身比例、素体、眼眶、睫毛和可替换表情"
+  default_prompt: "用 $blender-anime:character 检查这份角色灰模正面和侧面的眼眶与下巴，指出最先该改的两处并示范。"
