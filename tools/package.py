@@ -54,8 +54,16 @@ def check_plugin(files):
     require({c["key"] for c in chapters} == sections, "Missing manual chapter")
     for doc in ["overlay", "runtime", "report"]:
         require(files.get(f"skills/review/references/{doc}.md", b"").strip(), doc)
-    for doc in ["alignment", "body", "face", "practice", "setup", "sources"]:
+    for doc in ["alignment", "body", "face", "eyes", "practice", "setup", "sources"]:
         require(files.get(f"skills/turnaround/references/{doc}.md", b"").strip(), doc)
+    lookup = "skills/guide/scripts/find_task.py"
+    require(files.get(lookup) and any(lookup in c["body"] for c in chapters if c["key"] == "all"),
+            "Missing task lookup or offline instructions")
+    search = runpy.run_path(str(PLUGIN / lookup))["search"]
+    hits = search("眼睛看起来斜", limit=1)
+    eyes = "skills/turnaround/references/eyes.md"
+    require(len(hits) == 1 and hits[0]["path"] == eyes, "Unexpected eye lookup result")
+    require(1 <= hits[0]["line"] <= len(files[eyes].decode().splitlines()), "Invalid eye lookup line")
     for key in ["guide", *skills]:
         prefix = f"skills/{key}/"
         require(f"\nname: {key}\n" in files[prefix + "SKILL.md"].decode(), key)

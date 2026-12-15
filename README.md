@@ -1,6 +1,6 @@
 # Blender 二次元实操
 
-用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。1.3.0 新增三视图建模与校脸，保留原有十个调用名。
+用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。1.4.0 支持按症状查找操作段落，补充了侧视眼面歪斜、板眼偏视和球眼眨眼的排查步骤。
 
 [下载插件 ZIP](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-plugin.zip) · [下载离线目录](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-catalog.html) · [工程检查与同机位预览](plugins/blender-anime/skills/guide/references/workflow.md)
 
@@ -30,6 +30,20 @@ codex plugin add blender-anime@lan23333-blender
 插件装在 Codex 里。要编辑 `.blend` 文件还需在本机安装 Blender。单独浏览目录时，直接用浏览器打开下载的 HTML 即可。检索、三维预览和示例下载都能离线使用，打开外部教程或原片链接时才需要联网。
 
 ![离线任务目录，可选制作、修复或只检查，复制任务到 Codex](plugins/blender-anime/assets/catalog.png)
+
+## 只知道哪里看着不对
+
+```text
+$blender-anime:guide 眼睛看起来斜。先检查这份工程，告诉我在哪个角度能复现，先别改。
+```
+
+也可以让能读本地文件的 AI 打开 [guide](plugins/blender-anime/skills/guide/SKILL.md)。已知专项就直接读相关小节。只有症状时，可从插件根目录（源码仓库中的 `plugins/blender-anime/`）运行下面的命令。
+
+```sh
+python -B -X utf8 skills/guide/scripts/find_task.py "眼睛看起来斜" --limit 1 --json
+```
+
+按返回的路径和行号读[眼面排查](plugins/blender-anime/skills/turnaround/references/eyes.md)，结合工程区分视角变化、偏视和眨眼。省略选项可读最多三条文字摘录。查原片时间用 [find_lesson.py](plugins/blender-anime/skills/guide/scripts/find_lesson.py)，按定稿做只读验收用 [review](plugins/blender-anime/skills/review/SKILL.md)。
 
 ## 按任务选技能
 

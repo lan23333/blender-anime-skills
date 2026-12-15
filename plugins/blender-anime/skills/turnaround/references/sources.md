@@ -10,6 +10,15 @@
 - [Yoshikawa Studio · 三视参考图配置](https://yoshikawastudio.com/blender-background-img/) 以 Blender 4.5 示范参考图的放置与显示。具体选项可查 Blender 官方手册的[图像空物体](https://docs.blender.org/manual/en/latest/modeling/empties.html?highlight=image+reference)与[相机投影](https://docs.blender.org/manual/en/latest/render/cameras.html?highlight=lens+type)。
 - [dskjal · 眼睛建模](https://dskjal.com/blender/eye-modeling) 对比贴图、板片与球眼。板眼朝向和曲率的试调适合独立板片。带眼眶的模型先试讲义中的眼尾包裹，避免混用两种结构的处理方式。
 
+### 眼面与眨眼的对照阅读
+
+- 上述 ASW Academy 讲义第 43–47 页比较斜脸的远近眼宽度。整眼斜放可能在侧面多露鼻侧眼白，仰视显得眼尾下垂或失焦。讲义建议让眼尾后收，即使省略实体眼球也要表现睑弧。
+- [Original Game · 目、眼球を作る](https://original-game.com/blender28-making-girl-2/) 示范向内挤出眼周、放入 UV 球、正面定位置和大小，再压浅前后厚度。见[图 118 的侧面厚度](https://original-game.com/wp-content/uploads/2019/06/blender118.jpg)与[图 119 的顶视线框](https://original-game.com/wp-content/uploads/2019/06/blender119.jpg)。这里只核对图文，未看内嵌视频。
+- [中尾そら · 眼睛绑定](https://note.com/nakao_sora/n/n3d5c3f8eff5e) 的板状黑眼珠在侧移时穿到睫毛前。作者先调眼骨，再用驱动器按横移量后收，系数依模型而定。
+- [作ってVRで動かすブログ · 第 86 篇](https://amaotolog.com/vr/117) 在半闭时发现局部过斜，回到闭眼形态调整顶点。
+
+[侧看眼面歪斜](eyes.md)中的分层隔离、同一横向位置的竖截面对照和半程前后各八分之一的采样是本技能的综合练法。上述图文没有给出适用于所有角色的眼面倾角。
+
 ## 二手文字材料
 
 [学习者对ふさこ「顔のモデリング（前編）」的复习笔记](https://vtuber-hudan.hatenablog.com/entry/Blender_FusakoIsMyGod_1)中，正面脸到后脑的段落提供了从眼口周边起面、连接鼻颊再补颅腔的思路。未观看这节原视频。上面的[半脸练习](face.md)结合其他资料重新编排，起步点数、回退办法与表情测试仅作练习建议。
