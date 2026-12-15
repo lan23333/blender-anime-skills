@@ -4,6 +4,7 @@ Run in a separate Blender background process. No source data is saved.
 See ../references/workflow.md for supported geometry and comparison limits.
 """
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -144,7 +145,15 @@ def framing(corners, ref):
     return center, span
 
 
-def previews(opt, objects):
+def sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def previews(opt, objects, artifacts):
     scene = bpy.data.scenes.new("Geometry check")
     corners = geometry(scene, objects, bpy.context.evaluated_depsgraph_get())
     center, span = framing(corners, opt.match)
@@ -181,6 +190,7 @@ def previews(opt, objects):
         bpy.ops.render.render(scene=scene.name, write_still=True)
         if not target.is_file():
             raise RuntimeError(f"Missing preview: {target}")
+        artifacts["previews_sha256"][key] = sha256(target)
     return dict(center=list(center), ortho_scale=span, bounds_inside=coverage,
                 size=opt.size, geometry_only=True)
 
@@ -208,7 +218,8 @@ def main():
                    objects={o.name:describe(o, layer, mats, profile_users) for o in objects},
                    materials=mats)
     if opt.preview_dir:
-        summary["framing"] = previews(opt, objects)
+        summary["artifacts"] = dict(source_sha256=sha256(Path(bpy.data.filepath)), previews_sha256={})
+        summary["framing"] = previews(opt, objects, summary["artifacts"])
     text = json.dumps(summary, ensure_ascii=False, indent=2, allow_nan=False)
     if opt.out:
         with opt.out.open("x", encoding="utf-8") as out:

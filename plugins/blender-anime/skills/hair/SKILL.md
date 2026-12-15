@@ -19,3 +19,5 @@ description: "在 Blender 中按参考制作或改造二次元刘海、马尾、
 与头部同框看正面眼眉遮挡、侧面弧度、头顶交叉和仰视眼尾。保留可调路径、截面和用户要求的网格版本，确认不会同时渲染两份。[同机位预览](../guide/references/workflow.md)可比较修改前后。
 
 按需看[截面和接缝详解](references/hair.md)。[发束工程](assets/strands.blend)和[生成脚本](scripts/build_strands.py)可查实现，生成脚本仅用于独立场景。[课程参考](../guide/references/lookup.md)另列。
+
+按设定验收时用[交付验收](../review/SKILL.md)核对主发束与脸部遮挡，回读导出确认截面。

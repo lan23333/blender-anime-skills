@@ -21,3 +21,5 @@ description: "在 Blender 的 EEVEE 或 Cycles 中搭建、修复 NPR 卡通材�
 从[节点库](assets/anime-toon.blend)追加 `Material/AN_Study_Toon`，在测试槽先接入项目底图。`AN_Bands` 默认使用显式光向，单独移动场景灯不会改变这个输入。库的通道和脸影接线见[节点说明](references/node-library.md)。[阈值工具](scripts/face_field.py)需要按白区递增排列的遮罩。
 
 用目标引擎渲染并打开保存图，验证视图变换、分辨率、透明背景和依赖。交付新版工程、所需贴图和用户要求的成片，说明光向由谁驱动。更多排查见[分支诊断](references/shading.md)。[课程参考](../guide/references/lookup.md)按需查看。
+
+核对成片与定稿时，按[交付验收](../review/SKILL.md)区分几何、材质与镜头偏差。

@@ -17,3 +17,5 @@ description: "在 Blender 中制作和修理低模小物、徽章、吊坠、盒
 操作结果异常时先分清对象与编辑模式。背面选错查穿透，整片跟动查衰减半径，绕远处转查枢轴，贴不准查吸附元素和目标。具体界面见[操作表](references/studies.md)。
 
 交付可编辑道具，重新打开检查正侧剪影、重复接缝与高光下的破面。需要统一视角时用[几何预览](../guide/references/workflow.md)。[课程参考](../guide/references/lookup.md)仅在需要回看时查。
+
+按定稿验收道具时，用[交付验收](../review/SKILL.md)在固定比例下核对轮廓和正式导出。

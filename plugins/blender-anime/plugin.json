@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "blender-anime",
-  "version": "1.1.0",
-  "description": "在 Blender 中制作和修复二次元角色、道具、贴图与动画。按交付任务选择专项，用工程检查和同机位预览复验结果。",
+  "version": "1.2.0",
+  "description": "在 Blender 中制作和修复二次元角色、道具、贴图与动画。按定稿叠图验收，回读导出并复测动作和游戏交付。",
   "author": {
     "name": "lan23333",
     "url": "https://github.com/lan23333"
@@ -23,8 +23,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Blender 二次元实操",
-        "shortDescription": "制作和修复 Blender 角色与道具，检查工程并交付可编辑文件",
-        "longDescription": "从参考图起形，或接手现有 .blend 文件。按问题选择道具、五官、头发、服装、UV、贴图、材质和动画八个专项。可在后台检查共享数据、材质贴图与修改器，用固定机位对照几何变化。需要查证操作时再打开课程参考。",
+        "shortDescription": "制作、修复和验收 Blender 角色与道具，交付可编辑文件",
+        "longDescription": "从参考图起形，或接手现有 .blend 文件。按问题选择道具、五官、头发、服装、UV、贴图、材质和动画八个专项。可在后台检查共享数据、材质贴图与修改器，用固定机位对照几何变化。交付验收支持设定叠图、导出回读、动作接地与实机复测。需要查证操作时再打开课程参考。",
         "developerName": "lan23333",
         "category": "Creativity",
         "capabilities": [
@@ -36,7 +36,7 @@
         "defaultPrompt": [
           "按我提供的设定图制作一个可编辑的角色灰模，给出正侧视图。",
           "在工程副本中调整刘海的截面和弯曲，保留其他发束与绑定。",
-          "只检查这个模型里的 UV、材质和外部贴图依赖，不修改工程。"
+          "按最新定稿只读验收这个角色，叠图对照正侧背，标出偏差和未测项。"
         ],
         "brandColor": "#4154B7",
         "composerIcon": "./assets/icon.svg",

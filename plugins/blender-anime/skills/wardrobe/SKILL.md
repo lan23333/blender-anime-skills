@@ -17,3 +17,5 @@ description: "用 Blender 为角色制作或修改衣壳、肩袖、裙褶、腰
 交付可编辑衣片。检查正侧、背面和底面，能摆姿时加抬臂、迈步或坐姿复测。说明保留的修改器和未测姿势。[几何预览](../guide/references/workflow.md)可固定比较机位。
 
 需要细节时读[起形与配饰](references/wardrobe.md)或[裙褶结构](references/pleats.md)。[示例工程](assets/pleats.blend)及[生成脚本](scripts/build_pleats.py)仅作独立对照。[课程参考](../guide/references/lookup.md)另列。
+
+需要验收时按[交付验收](../review/SKILL.md)复查甲片、衣缝、裙褶与鞋跟，涉及换装时实测切换。

@@ -1,5 +1,6 @@
 """Build a stand-alone Codex plugin ZIP and offline catalog with Python 3.10+."""
 from pathlib import Path
+import argparse
 import base64
 import hashlib
 import json
@@ -11,11 +12,21 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "blender-anime"
 DIST = ROOT / "dist"
 MARKET = ".agents/plugins/marketplace.json"
+TOOLS = ("skills/guide/scripts/scene_check.py", "skills/review/scripts/compare_views.py")
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def sync_tools(files):
+    prefix, marker, rest = files["catalog.html"].decode().partition("const exerciseFiles=")
+    bundled, end = json.JSONDecoder().raw_decode(rest)
+    for path in TOOLS:
+        bundled[Path(path).name] = base64.b64encode(files[path]).decode("ascii")
+    encoded = json.dumps(bundled, separators=(",", ":"))
+    files["catalog.html"] = (prefix + marker + encoded + rest[end:]).encode()
 
 
 def check_plugin(files):
@@ -32,8 +43,13 @@ def check_plugin(files):
     tasks, _ = json.JSONDecoder().raw_decode(catalog.partition("const tasks=")[2])
     titles, _ = json.JSONDecoder().raw_decode(catalog.partition("const jobTitles=")[2])
     engine = runpy.run_path(str(PLUGIN / "skills/guide/scripts/find_lesson.py"))
-    require(set(topics) == set(tasks) == set(titles) == {"all", *engine["TOPICS"]}, "Task list mismatch")
-    for key in ["guide", *engine["TOPICS"]]:
+    sections = {"all", *engine["TOPICS"], "review"}
+    require(set(topics) == set(tasks) == set(titles) == sections, "Task list mismatch")
+    chapters, _ = json.JSONDecoder().raw_decode(catalog.partition("const chapters=")[2])
+    require({c["key"] for c in chapters} == sections, "Missing manual chapter")
+    for doc in ["overlay", "runtime", "report"]:
+        require(files.get(f"skills/review/references/{doc}.md", b"").strip(), doc)
+    for key in ["guide", *engine["TOPICS"], "review"]:
         prefix = f"skills/{key}/"
         require(f"\nname: {key}\n" in files[prefix + "SKILL.md"].decode(), key)
         invoke = "$blender-anime:" + key
@@ -55,7 +71,11 @@ def check_plugin(files):
         if name.endswith(".py"):
             compile(data, name, "exec")
     bundled, _ = json.JSONDecoder().raw_decode(catalog.partition("const exerciseFiles=")[2])
-    require("scene_check.py" in bundled, "Missing scene inspection tool")
+    for path in TOOLS:
+        filename = Path(path).name
+        require(files.get(path) and filename in bundled, f"Missing {path}")
+        require(any(f'data-file="{filename}"' in c["body"] for c in chapters if c["key"] == "review"),
+                f"Missing review download for {filename}")
     for filename, contents in bundled.items():
         copies = [data for name, data in files.items() if name.endswith("/" + filename)]
         require(copies == [base64.b64decode(contents, validate=True)], filename)
@@ -69,6 +89,9 @@ def check_plugin(files):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sync-tools", action="store_true", help="Refresh offline tools before packaging")
+    args = parser.parse_args()
     files = {}
     for path in sorted(PLUGIN.rglob("*")):
         require(not path.is_symlink() and path.resolve().is_relative_to(PLUGIN), str(path))
@@ -84,7 +107,11 @@ def main():
     entry["source"]["path"] = "./"
     files[MARKET] = (json.dumps(market, indent=2, ensure_ascii=False) + "\n").encode()
     files["README.md"] = (ROOT / "README.md").read_bytes().replace(b"](plugins/blender-anime/", b"](")
+    if args.sync_tools:
+        sync_tools(files)
     check_plugin(files)
+    if args.sync_tools:
+        (PLUGIN / "catalog.html").write_bytes(files["catalog.html"])
     DIST.mkdir(exist_ok=True)
     package = DIST / "blender-anime-plugin.zip"
     catalog = DIST / "blender-anime-catalog.html"

@@ -17,3 +17,5 @@ description: "在 Blender、BodyPaint 3D 或分层绘图工具中制作、修改
 需要外部绘制时先让选中网格与线稿往返一次。留在 Blender 时可用 Texture Paint 和图像编辑器配合。导出时关闭线框与参考层，图像另存或打包。只保存工程未必保存了像素。
 
 交付实际改过的贴图、工程和可用的源图层。重新载入，检查接缝、远景和未修改区域。笔刷与投射见[分部位画法](references/surface.md)。[课程参考](../guide/references/lookup.md)按需查看。
+
+验收贴图时按[交付验收](../review/SKILL.md)回读交付文件，在目标光照与镜头下检查接缝和颜色。

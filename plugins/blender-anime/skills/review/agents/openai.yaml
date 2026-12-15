@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender · 交付验收"
+  short_description: "按定稿叠图核对角色，回读导出并记录动作、换装与实机复测证据"
+  default_prompt: "$blender-anime:review 按最新定稿只读验收保存的模型与正式导出，用正侧背同机位叠图列出偏差、证据和未测项。"

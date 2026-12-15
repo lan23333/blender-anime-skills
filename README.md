@@ -1,6 +1,6 @@
 # Blender 二次元实操
 
-用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。插件包含一个制作入口和八个独立专项，保留原有调用名。
+用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。插件包含制作入口、八个独立专项和交付验收，原有九个调用名保留。
 
 [下载插件 ZIP](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-plugin.zip) · [下载离线目录](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-catalog.html) · [工程检查与同机位预览](plugins/blender-anime/skills/guide/references/workflow.md)
 
@@ -36,6 +36,7 @@ codex plugin add blender-anime@lan23333-blender
 | 调用 | 适用任务 |
 | --- | --- |
 | [`$blender-anime:guide`](plugins/blender-anime/skills/guide/SKILL.md) | 接手工程、制作完整角色、跨专项诊断与交付 |
+| [`$blender-anime:review`](plugins/blender-anime/skills/review/SKILL.md) | 定稿叠图、导出回读、动作接地、实机验收与独立复评 |
 | [`$blender-anime:basics`](plugins/blender-anime/skills/basics/SKILL.md) | 视图、网格、修改器和小道具 |
 | [`$blender-anime:character`](plugins/blender-anime/skills/character/SKILL.md) | 头身、眼眶、眉睫和表情片 |
 | [`$blender-anime:hair`](plugins/blender-anime/skills/hair/SKILL.md) | 发束截面、曲线倾斜、发辫和接缝 |
@@ -59,12 +60,22 @@ codex plugin add blender-anime@lan23333-blender
 
 几何预览不包含原材质。检查颜色和光照要用目标引擎渲染，检查循环要连续播放。
 
+### 按定稿验收
+
+```text
+$blender-anime:review 只读验收这份角色工程与正式导出。按最新批准的设定核对正侧背，列出每处偏差的部位、视角、证据和未测项。
+```
+
+在离线目录的「制作任务」中选择「交付验收」，可复制任务或下载两个脚本。用 `scene_check.py` 固定前后两版机位，再用 [compare_views.py](plugins/blender-anime/skills/review/scripts/compare_views.py) 将透明 PNG 和可选设定图做成单个离线 HTML。手动对准锚点，切换两版并用 3× 放大镜查看局部。提供新版预览报告时，工具会核对所选 PNG 的 SHA-256。源工程摘要来自报告，需另与实际交付文件比对。见[叠图步骤](plugins/blender-anime/skills/review/references/overlay.md)和[复测报告模板](plugins/blender-anime/skills/review/references/report.md)。
+
+动作、换装和游戏包只按交付范围实测。要求严格验收时，每轮修改后先自查，再由未参与制作的新代理独立复评，修复后重采证据。缺少授权、独立代理、引擎或设备时会标明验证缺口。需用户批准的节点依然保留。
+
 ## 示例与依赖
 
 - [发束文件](plugins/blender-anime/skills/hair/assets/strands.blend)展示四个阶段。[裙褶文件](plugins/blender-anime/skills/wardrobe/assets/pleats.blend)可以切换 `Lean` 和 `Lift` 形态键。
 - [卡通材质库](plugins/blender-anime/skills/shading/assets/anime-toon.blend)通过 Blender 的「文件 → 追加 → Material」选取 `AN_Study_Toon`。用法见[节点说明](plugins/blender-anime/skills/shading/references/node-library.md)。
-- 本地检索脚本使用 Python 3.10+ 标准库。模型生成脚本和 UV 检查脚本在 Blender 中运行。只有独立的 `face_field.py` 需要额外安装 NumPy、Pillow 和 SciPy。
-- 本版在 Windows、Codex CLI 0.177.4 和 Blender 5.3 上验证。插件没有后台服务、安装钩子或外部账号配置。
+- 本地检索和离线叠图脚本使用 Python 3.10+ 标准库。模型生成脚本和 UV 检查脚本在 Blender 中运行。只有独立的 `face_field.py` 需要额外安装 NumPy、Pillow 和 SciPy。
+- 插件没有后台服务、安装钩子或外部账号配置。
 
 ## 课程参考
 
@@ -79,3 +90,7 @@ codex plugin add blender-anime@lan23333-blender
 截至 2026-12-15，目录收录 30 条投稿、397 个分 P，按重收录关系整理为 206 组，提供 3,177 个可回看的原片位置。每个分 P 都分段抽看了实际画面，关键操作另有加密回看。总片长约 303 小时，含重复收录，未逐秒通看。原片观察、应用建议和自制练习分别列出。视频、字幕、原作者课件与第三方插件均未打包。
 
 插件结构与安装方式可参阅 [OpenAI 插件打包指南](https://developers.openai.com/plugins/build/plugins)。
+
+## 从源码仓库打包
+
+在仓库根目录用 Python 3.10+ 运行 `python tools/package.py`，校验技能入口、目录、文件链接和课程索引，在 `dist/` 生成插件 ZIP、独立 HTML 和 SHA256SUMS.txt。修改工程检查或叠图脚本后，用 `python tools/package.py --sync-tools` 同步离线目录中的脚本并重新打包。
