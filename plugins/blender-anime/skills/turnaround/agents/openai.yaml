@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender · 三视图建模与校脸"
+  short_description: "按正侧背设定搭建角色，校准脸型、五官深度和转头时的神态"
+  default_prompt: "$blender-anime:turnaround 按这份正侧背设定搭角色头部灰模，先对齐参考，再用两侧斜脸和仰俯视图检查五官与下颌。"

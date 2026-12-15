@@ -12,7 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 PLUGIN = ROOT / "plugins" / "blender-anime"
 DIST = ROOT / "dist"
 MARKET = ".agents/plugins/marketplace.json"
-TOOLS = ("skills/guide/scripts/scene_check.py", "skills/review/scripts/compare_views.py")
+TOOLS = {
+    "skills/guide/scripts/scene_check.py": "review",
+    "skills/review/scripts/compare_views.py": "review",
+    "skills/turnaround/scripts/setup_views.py": "turnaround",
+}
 
 
 def require(condition, message):
@@ -43,13 +47,16 @@ def check_plugin(files):
     tasks, _ = json.JSONDecoder().raw_decode(catalog.partition("const tasks=")[2])
     titles, _ = json.JSONDecoder().raw_decode(catalog.partition("const jobTitles=")[2])
     engine = runpy.run_path(str(PLUGIN / "skills/guide/scripts/find_lesson.py"))
-    sections = {"all", *engine["TOPICS"], "review"}
+    skills = [*engine["TOPICS"], "review", "turnaround"]
+    sections = {"all", *skills}
     require(set(topics) == set(tasks) == set(titles) == sections, "Task list mismatch")
     chapters, _ = json.JSONDecoder().raw_decode(catalog.partition("const chapters=")[2])
     require({c["key"] for c in chapters} == sections, "Missing manual chapter")
     for doc in ["overlay", "runtime", "report"]:
         require(files.get(f"skills/review/references/{doc}.md", b"").strip(), doc)
-    for key in ["guide", *engine["TOPICS"], "review"]:
+    for doc in ["alignment", "body", "face", "practice", "setup", "sources"]:
+        require(files.get(f"skills/turnaround/references/{doc}.md", b"").strip(), doc)
+    for key in ["guide", *skills]:
         prefix = f"skills/{key}/"
         require(f"\nname: {key}\n" in files[prefix + "SKILL.md"].decode(), key)
         invoke = "$blender-anime:" + key
@@ -71,11 +78,11 @@ def check_plugin(files):
         if name.endswith(".py"):
             compile(data, name, "exec")
     bundled, _ = json.JSONDecoder().raw_decode(catalog.partition("const exerciseFiles=")[2])
-    for path in TOOLS:
+    for path, chapter in TOOLS.items():
         filename = Path(path).name
         require(files.get(path) and filename in bundled, f"Missing {path}")
-        require(any(f'data-file="{filename}"' in c["body"] for c in chapters if c["key"] == "review"),
-                f"Missing review download for {filename}")
+        require(any(f'data-file="{filename}"' in c["body"] for c in chapters if c["key"] == chapter),
+                f"Missing {chapter} download for {filename}")
     for filename, contents in bundled.items():
         copies = [data for name, data in files.items() if name.endswith("/" + filename)]
         require(copies == [base64.b64decode(contents, validate=True)], filename)

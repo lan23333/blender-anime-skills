@@ -1,6 +1,6 @@
 # Blender 二次元实操
 
-用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。插件包含制作入口、八个独立专项和交付验收，原有九个调用名保留。
+用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。1.3.0 新增三视图建模与校脸，保留原有十个调用名。
 
 [下载插件 ZIP](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-plugin.zip) · [下载离线目录](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-catalog.html) · [工程检查与同机位预览](plugins/blender-anime/skills/guide/references/workflow.md)
 
@@ -27,7 +27,7 @@ codex plugin marketplace add .
 codex plugin add blender-anime@lan23333-blender
 ```
 
-插件装在 Codex 里。要编辑 `.blend` 文件还需在本机安装 Blender。单独浏览目录时，直接用浏览器打开下载的 HTML 即可。检索、三维预览和示例下载都能离线使用，点击原片链接时才需要访问 B 站。
+插件装在 Codex 里。要编辑 `.blend` 文件还需在本机安装 Blender。单独浏览目录时，直接用浏览器打开下载的 HTML 即可。检索、三维预览和示例下载都能离线使用，打开外部教程或原片链接时才需要联网。
 
 ![离线任务目录，可选制作、修复或只检查，复制任务到 Codex](plugins/blender-anime/assets/catalog.png)
 
@@ -36,6 +36,7 @@ codex plugin add blender-anime@lan23333-blender
 | 调用 | 适用任务 |
 | --- | --- |
 | [`$blender-anime:guide`](plugins/blender-anime/skills/guide/SKILL.md) | 接手工程、制作完整角色、跨专项诊断与交付 |
+| [`$blender-anime:turnaround`](plugins/blender-anime/skills/turnaround/SKILL.md) | 按正侧背设定搭角色，校准脸型、五官深度和转头神态 |
 | [`$blender-anime:review`](plugins/blender-anime/skills/review/SKILL.md) | 定稿叠图、导出回读、动作接地、实机验收与独立复评 |
 | [`$blender-anime:basics`](plugins/blender-anime/skills/basics/SKILL.md) | 视图、网格、修改器和小道具 |
 | [`$blender-anime:character`](plugins/blender-anime/skills/character/SKILL.md) | 头身、眼眶、眉睫和表情片 |
@@ -53,6 +54,16 @@ codex plugin add blender-anime@lan23333-blender
 - **只检查**　`$blender-anime:uv 检查画一侧两侧都变色的原因，列出涉及的网格、UV 层和图像，先不要修改。`
 
 在离线目录选择专项和任务类型，可以改写需求后复制到 Codex。目录本身不会运行 Blender，也不会上传模型。实际编辑需要本机可用的 Blender 及可访问的源文件。
+
+### 按三视图建模与校脸
+
+```text
+$blender-anime:turnaround 正面和侧面都像，斜脸却显宽。按三视图检查眼角、口角和颌缘，在副本修形，保留正脸神态和侧面鼻唇深度。
+```
+
+从零建模时先[对齐正侧背与局部截图](plugins/blender-anime/skills/turnaround/references/alignment.md)。做全身时按[灰模与设定姿势](plugins/blender-anime/skills/turnaround/references/body.md)搭躯干、四肢和支撑点。做头部时按[脸部造型与诊断](plugins/blender-anime/skills/turnaround/references/face.md)检查颅腔、下颌和眉眼。可跟做[眼位冲突练习](plugins/blender-anime/skills/turnaround/references/practice.md)。
+
+在离线目录选择「三视图校脸」，打开操作手册下载 [setup_views.py](plugins/blender-anime/skills/turnaround/scripts/setup_views.py)，按[放图说明](plugins/blender-anime/skills/turnaround/references/setup.md)填写自己的图像路径和锚点。用 Python 3.10+ 可先核对标尺与同名锚点。若提供模型的世界坐标点，助手还能按各图原始像素报告模型相对原画的偏差。确认参考后，再用 Blender 在新工程或副本中放图。脚本不自动生成脸部网格。
 
 ### 对照修改前后
 
@@ -85,12 +96,14 @@ $blender-anime:review 只读验收这份角色工程与正式导出。按最新�
 
 ### 来源与覆盖范围
 
-本项目独立整理自 [blender_- 的公开投稿](https://space.bilibili.com/543372456/video)，包括[火花直播分享课](https://www.bilibili.com/video/BV1rBWk6SEBx/)。感谢原作者的公开教学。本项目与原作者、Blender 和 OpenAI 无官方合作关系。
+原课程索引独立整理自 [blender_- 的公开投稿](https://space.bilibili.com/543372456/video)，包括[火花直播分享课](https://www.bilibili.com/video/BV1rBWk6SEBx/)。感谢原作者的公开教学。本项目与原作者、Blender 和 OpenAI 无官方合作关系。
 
 截至 2026-12-15，目录收录 30 条投稿、397 个分 P，按重收录关系整理为 206 组，提供 3,177 个可回看的原片位置。每个分 P 都分段抽看了实际画面，关键操作另有加密回看。总片长约 303 小时，含重复收录，未逐秒通看。原片观察、应用建议和自制练习分别列出。视频、字幕、原作者课件与第三方插件均未打包。
+
+三视图技能另列[图文来源与视频定位](plugins/blender-anime/skills/turnaround/references/sources.md)。四节视频仅核对时间轴缩略图预览，定位约有一格误差，未通看全片、听取音频或读取字幕，不另计入上述课程统计。
 
 插件结构与安装方式可参阅 [OpenAI 插件打包指南](https://developers.openai.com/plugins/build/plugins)。
 
 ## 从源码仓库打包
 
-在仓库根目录用 Python 3.10+ 运行 `python tools/package.py`，校验技能入口、目录、文件链接和课程索引，在 `dist/` 生成插件 ZIP、独立 HTML 和 SHA256SUMS.txt。修改工程检查或叠图脚本后，用 `python tools/package.py --sync-tools` 同步离线目录中的脚本并重新打包。
+在仓库根目录用 Python 3.10+ 运行 `python tools/package.py`，校验技能入口、目录、文件链接和课程索引，在 `dist/` 生成插件 ZIP、独立 HTML 和 SHA256SUMS.txt。修改三视图放置、工程检查或叠图脚本后，用 `python tools/package.py --sync-tools` 同步离线目录中的脚本并重新打包。
