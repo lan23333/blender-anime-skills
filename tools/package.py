@@ -28,12 +28,23 @@ def check_plugin(files):
     for asset in [interface["logo"], interface["composerIcon"], *interface["screenshots"]]:
         require(asset.removeprefix("./") in files, asset)
     catalog = files["catalog.html"].decode()
+    topics, _ = json.JSONDecoder().raw_decode(catalog.partition("const topics=")[2])
+    tasks, _ = json.JSONDecoder().raw_decode(catalog.partition("const tasks=")[2])
+    titles, _ = json.JSONDecoder().raw_decode(catalog.partition("const jobTitles=")[2])
     engine = runpy.run_path(str(PLUGIN / "skills/guide/scripts/find_lesson.py"))
+    require(set(topics) == set(tasks) == set(titles) == {"all", *engine["TOPICS"]}, "Task list mismatch")
     for key in ["guide", *engine["TOPICS"]]:
         prefix = f"skills/{key}/"
         require(f"\nname: {key}\n" in files[prefix + "SKILL.md"].decode(), key)
         invoke = "$blender-anime:" + key
-        require(invoke in files[prefix + "agents/openai.yaml"].decode() and invoke in catalog, invoke)
+        topic = "all" if key == "guide" else key
+        ui = files[prefix + "agents/openai.yaml"].decode()
+        prompt = json.loads(ui.split("default_prompt: ", 1)[1].splitlines()[0])
+        require(topics[topic]["name"] == invoke, invoke)
+        require(prompt == invoke + " " + topics[topic]["prompt"], f"Prompt drift in {key}")
+        require(len(tasks[topic]) == 7 and len(titles[topic]) == 2, f"Task data missing in {key}")
+        examples = {topics[topic]["prompt"], *tasks[topic][-2:]}
+        require(len(examples) == 3 and all(examples), f"Duplicate or empty task in {key}")
     for name, data in files.items():
         if name.endswith(".md"):
             for link in re.findall(r"\]\(([^)]+)\)", data.decode()):
@@ -44,6 +55,7 @@ def check_plugin(files):
         if name.endswith(".py"):
             compile(data, name, "exec")
     bundled, _ = json.JSONDecoder().raw_decode(catalog.partition("const exerciseFiles=")[2])
+    require("scene_check.py" in bundled, "Missing scene inspection tool")
     for filename, contents in bundled.items():
         copies = [data for name, data in files.items() if name.endswith("/" + filename)]
         require(copies == [base64.b64decode(contents, validate=True)], filename)

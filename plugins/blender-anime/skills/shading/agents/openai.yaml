@@ -1,4 +1,4 @@
 interface:
-  display_name: "Blender 卡通渲染"
-  short_description: "逐层搭建 NPR 三档明暗、ILM、金属、脸部阴影与描边，检查最终相机"
-  default_prompt: "用 $blender-anime:shading 把随附三档明暗应用到材质副本，再逐路测试 ILM 和左右脸影，给我前后对照。"
+  display_name: "Blender · 卡通材质与出图"
+  short_description: "搭建三档光照与脸影，逐路检查遮罩和描边，按目标相机出图"
+  default_prompt: "$blender-anime:shading 在当前角色的材质副本上做三档明暗，保留底图，分别从左右打光验证，交付工程和两张渲染图。"

@@ -1,4 +1,4 @@
 interface:
-  display_name: "Blender 发型建模"
-  short_description: "把发型拆成主束与分叉，控制路径截面、发壳、发尾和接缝"
-  default_prompt: "用 $blender-anime:hair 从这张发型参考里分出主束，演示第一束的截面、半径和倾斜怎么调。"
+  display_name: "Blender · 发束建模与修形"
+  short_description: "制作可编辑的路径发束和发片，处理截面翻转、发根裂缝与穿插"
+  default_prompt: "$blender-anime:hair 沿现有头部制作刘海与两条鬓发，保留可编辑路径、扁截面和独立的细束，交付工程和三视图。"

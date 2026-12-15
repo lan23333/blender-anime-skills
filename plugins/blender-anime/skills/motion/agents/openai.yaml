@@ -1,4 +1,4 @@
 interface:
-  display_name: "Blender 绑定与小动画"
-  short_description: "分离动静部件，测试骨架权重，制作带延迟的回弹循环和序列剪辑"
-  default_prompt: "用 $blender-anime:motion 给原创点心吉祥物做左右摇摆循环，底座固定，检查尾巴延迟和首尾接缝。"
+  display_name: "Blender · 绑定、权重与动作"
+  short_description: "修正姿态拉扯和附件漂移，制作循环动作并检查首尾速度与输出帧数"
+  default_prompt: "$blender-anime:motion 为我的原创吉祥物制作一段左右摆动的循环，固定底座，给尾部加延迟，交付工程和两轮预览。"

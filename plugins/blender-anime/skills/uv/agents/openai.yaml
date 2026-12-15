@@ -1,4 +1,4 @@
 interface:
-  display_name: "Blender 角色 UV"
-  short_description: "按绘制和遮挡需求布缝、展开、检查棋盘格、排列 UV 岛并交接贴图"
-  default_prompt: "用 $blender-anime:uv 按脸、发束和衣裙拆出这件模型的 UV，先检查棋盘格和需要不对称绘制的位置。"
+  display_name: "Blender · UV 展开与串色排查"
+  short_description: "为模型切缝、展开与打包，查清拉伸、镜像重叠和跨软件偏移原因"
+  default_prompt: "$blender-anime:uv 为这份模型的脸、头发和衣装展开新 UV，给单侧图案独立空间，保留原层，交付工程和布局说明。"
