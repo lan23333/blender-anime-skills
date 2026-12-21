@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "blender-anime",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "按症状定位 Blender 操作步骤，按三视图建模与校脸，制作和修复二次元角色、道具、贴图与动画。按定稿叠图验收，回读导出并复测动作和游戏交付。",
   "author": {
     "name": "lan23333",

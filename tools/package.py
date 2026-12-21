@@ -13,6 +13,7 @@ PLUGIN = ROOT / "plugins" / "blender-anime"
 DIST = ROOT / "dist"
 MARKET = ".agents/plugins/marketplace.json"
 TOOLS = {
+    "skills/character/scripts/arm_profile.py": "character",
     "skills/guide/scripts/scene_check.py": "review",
     "skills/review/scripts/compare_views.py": "review",
     "skills/turnaround/scripts/setup_views.py": "turnaround",
@@ -60,6 +61,9 @@ def check_plugin(files):
     require(files.get(lookup) and any(lookup in c["body"] for c in chapters if c["key"] == "all"),
             "Missing task lookup or offline instructions")
     search = runpy.run_path(str(PLUGIN / lookup))["search"]
+    arm = "skills/character/references/arm-anatomy.md"
+    for query in ("手臂像面条", "屈肘塌陷", "手腕反折", "前臂截面"):
+        require([hit["path"] for hit in search(query, limit=1)] == [arm], query)
     hits = search("眼睛看起来斜", limit=1)
     eyes = "skills/turnaround/references/eyes.md"
     require(len(hits) == 1 and hits[0]["path"] == eyes, "Unexpected eye lookup result")

@@ -14,6 +14,12 @@ import find_task
 class FindTaskTests(unittest.TestCase):
     def test_actions_and_sources(self):
         cases = [
+            ("三角肌轮廓", "character", "三角肌包住"),
+            ("整个手臂的肌肉线条像面条", "character", "区分原因"),
+            ("肘部突然收窄", "character", "肘内侧观察"),
+            ("手腕向内收又向外伸", "character", "腕部从上方"),
+            ("前臂旋前扭曲", "character", "肱桡肌从"),
+            ("手臂截面", "character", "截面脚本"),
             ("接手已有工程", "guide", "当前场景"),
             ("布尔开孔", "basics", "独立切体"),
             ("从零搭素体", "character", "颅腔"),
@@ -58,6 +64,14 @@ class FindTaskTests(unittest.TestCase):
                     self.assertNotIn("https://", hit["excerpt"])
                     self.assertTrue(hit["title"])
         self.assertIn("比较静置", find_task.search("裙子穿腿")[1]["excerpt"])
+
+    def test_arm_context(self):
+        for query, skill in [("导出后肘部变形", "review"), ("前臂UV拉伸", "uv"),
+                             ("前臂权重", "motion"), ("发现手臂像面条", "character"),
+                             ("手臂像直管", "character"), ("上臂像圆柱", "character")]:
+            with self.subTest(query=query):
+                self.assertEqual(find_task.search(query)[0]["skill"], skill)
+        self.assertIn("截面脚本", find_task.search("小臂截面")[0]["excerpt"])
 
     def test_context(self):
         query = "我的角色正面挺好，侧面眼睛上面往后倒，怎么处理？没有工程给你，只想学做法。"

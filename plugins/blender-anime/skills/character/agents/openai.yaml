@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender · 角色灰模与五官"
-  short_description: "校准头身和侧脸，制作眼眶与表情片，检查不同角度和表情下的穿插"
+  short_description: "校准头身、肩肘腕和侧脸，检查手臂轮廓、眼眶与表情片"
   default_prompt: "$blender-anime:character 根据设定图制作低段角色头部和贴合的眼片，保留镜像和可编辑结构，交付工程和正侧预览。"
