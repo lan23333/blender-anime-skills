@@ -1,6 +1,6 @@
 # Blender 二次元实操
 
-用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。1.5.0 新增[肩到腕的造型与变形排查](plugins/blender-anime/skills/character/references/arm-anatomy.md)和只读截面工具。支持按症状查找操作段落，补充了侧视眼面歪斜、板眼偏视和球眼眨眼的排查步骤。
+用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。1.5.1 新增[肩到腕的造型与变形排查](plugins/blender-anime/skills/character/references/arm-anatomy.md)和只读截面工具。支持按症状查找操作段落，补充了侧视眼面歪斜、板眼偏视和球眼眨眼的排查步骤。
 
 [下载插件 ZIP](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-plugin.zip) · [下载离线目录](https://github.com/lan23333/blender-anime-skills/releases/latest/download/blender-anime-catalog.html) · [工程检查与同机位预览](plugins/blender-anime/skills/guide/references/workflow.md)
 
