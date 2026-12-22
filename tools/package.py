@@ -13,6 +13,10 @@ PLUGIN = ROOT / "plugins" / "blender-anime"
 DIST = ROOT / "dist"
 MARKET = ".agents/plugins/marketplace.json"
 TOOLS = {
+    "skills/corrections/scripts/contact_trace.py": "corrections",
+    "skills/corrections/scripts/section_profile.py": "corrections",
+    "skills/corrections/scripts/rig_audit.py": "corrections",
+    "skills/turnaround/scripts/face_views.py": "turnaround",
     "skills/character/scripts/arm_profile.py": "character",
     "skills/guide/scripts/scene_check.py": "review",
     "skills/review/scripts/compare_views.py": "review",
@@ -48,7 +52,7 @@ def check_plugin(files):
     tasks, _ = json.JSONDecoder().raw_decode(catalog.partition("const tasks=")[2])
     titles, _ = json.JSONDecoder().raw_decode(catalog.partition("const jobTitles=")[2])
     engine = runpy.run_path(str(PLUGIN / "skills/guide/scripts/find_lesson.py"))
-    skills = [*engine["TOPICS"], "review", "turnaround"]
+    skills = [*engine["TOPICS"], "review", "turnaround", "corrections"]
     sections = {"all", *skills}
     require(set(topics) == set(tasks) == set(titles) == sections, "Task list mismatch")
     chapters, _ = json.JSONDecoder().raw_decode(catalog.partition("const chapters=")[2])
@@ -61,6 +65,11 @@ def check_plugin(files):
     require(files.get(lookup) and any(lookup in c["body"] for c in chapters if c["key"] == "all"),
             "Missing task lookup or offline instructions")
     search = runpy.run_path(str(PLUGIN / lookup))["search"]
+    for query in ("人体检查", "肌肉线条", "绑骨检查", "走跑切换", "双持握枪", "全流程复测"):
+        require(search(query, limit=1)[0]["skill"] == "corrections", query)
+    for query in ("脸太尖", "嘴唇太厚", "笑起来嘴角夹住"):
+        require([hit["path"] for hit in search(query, limit=1)] ==
+                ["skills/turnaround/references/jaw-lips.md"], query)
     arm = "skills/character/references/arm-anatomy.md"
     for query in ("手臂像面条", "屈肘塌陷", "手腕反折", "前臂截面"):
         require([hit["path"] for hit in search(query, limit=1)] == [arm], query)

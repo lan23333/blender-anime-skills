@@ -14,6 +14,21 @@ import find_task
 class FindTaskTests(unittest.TestCase):
     def test_actions_and_sources(self):
         cases = [
+            ("全身比例和肌肉检查", "corrections", "骨盆"),
+            ("绑骨检查", "corrections", "局部轴"),
+            ("双持握枪", "corrections", "前臂"),
+            ("走跑切换", "corrections", "脚尖"),
+            ("全流程复测", "corrections", "源文件"),
+            ("角色的脸会不会太尖了些", "turnaround", "正面沿颊峰"),
+            ("下巴特别长", "turnaround", "正面沿颊峰"),
+            ("下颌线", "turnaround", "正面沿颊峰"),
+            ("脸型尖", "turnaround", "正面沿颊峰"),
+            ("嘴太厚", "turnaround", "先区分唇厚"),
+            ("唇太厚", "turnaround", "先区分唇厚"),
+            ("唇部", "turnaround", "先区分唇厚"),
+            ("嘴唇呢", "turnaround", "先区分唇厚"),
+            ("嘴角夹住", "turnaround", "嘴角夹痕"),
+            ("唇线像刀刻", "turnaround", "侧看唇峰"),
             ("三角肌轮廓", "character", "三角肌包住"),
             ("整个手臂的肌肉线条像面条", "character", "区分原因"),
             ("肘部突然收窄", "character", "肘内侧观察"),

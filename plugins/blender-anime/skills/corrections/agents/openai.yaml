@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender · 人体与动作修正"
+  short_description: "复查全身骨点与肌肉体积，修正衣甲贴合、持枪姿势、摆臂和走跑转接"
+  default_prompt: "$blender-anime:corrections 对照定稿复查素体肌肉和穿甲动作，定位并修正跑步时的腕折与滑脚，提供同机位对比和未测项。"
