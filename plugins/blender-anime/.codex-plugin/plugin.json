@@ -1,6 +1,6 @@
 {
   "name": "blender-anime",
-  "version": "1.8.0",
+  "version": "1.8.1",
   "description": "按症状定位 Blender 操作步骤，按三视图建模与校脸，制作和修复二次元角色、道具、贴图与动画。复查人体肌肉、绑骨权重、持物与走跑接地。按定稿叠图验收，回读导出并复测动作和游戏交付。 集成 UE5 着色、参考图量化、重拓扑、形态键与资产质检。",
   "author": {
     "name": "lan23333",
@@ -20,7 +20,6 @@
     "二次元建模"
   ],
   "skills": "./skills/",
-  "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "Blender 二次元实操",
     "shortDescription": "二次元角色制作、自动质检、Blender 与 UE5 着色",

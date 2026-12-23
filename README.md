@@ -37,9 +37,14 @@ codex plugin add blender-anime@lan23333-blender
 
 ## 更新与审查
 
-通过 GitHub 插件源安装后，可在 Codex 的 /hooks 中审阅 Blender Anime 的 SessionStart。信任后，每隔 24 小时在新会话检查一次 GitHub 最新稳定版。更新器需要 Python 3.11+ 和 Codex CLI，仅更新当前 Codex 环境。安装前比对发布标签与插件源文件。若钩子发生变化，请重新审阅。ZIP 安装请手动下载新版。
+从 1.8.1 起，Blender Anime 通过 Codex 原生插件市场更新，不再注册启动钩子。使用上面的 GitHub 安装方式时，Codex 应用服务器启动后会检查 Git 插件源，跟踪默认分支的提交。市场版本可能先于 GitHub Release 生效。ZIP 安装需要手动下载新版。
 
-在插件根目录运行 `python -I -B -X utf8 scripts/sync.py --status` 查看状态，使用 `--check` 立即检查。检查不修改 Blender 工程、MCP 设置或信任记录。
+如需立即刷新，在终端运行以下命令，然后打开新会话。
+
+```sh
+codex plugin marketplace upgrade lan23333-blender
+codex plugin list -m lan23333-blender --json
+```
 
 [GitHub Actions](https://github.com/lan23333/blender-anime-skills/actions/workflows/upstream.yml) 每天 UTC 11:23 及手动触发时检查 UE5 Anime、EL4CTEO/blender-skills、arjun988/blender-skills 和 majidmanzarpour/blender-game-skills。仅同步已选模块。兼容白名单包括指南版本号和补齐 Markdown 文件末尾换行。测试和打包通过后自动发布补丁版。同一来源同时存在其他改动时，整组进入审查。
 

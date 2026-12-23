@@ -37,8 +37,14 @@ class UpdateTests(unittest.TestCase):
         tool = up.PLUGIN / "library/skills/blender-core/scripts/run_in_blender.py"
         tools = json.loads(subprocess.check_output([sys.executable, "-B", tool, "--list"]))["tools"]
         self.assertTrue({"qa_check", "auto_retopo", "toon_setup", "groom", "rig_check"} <= tools.keys())
-        self.assertTrue((up.PLUGIN / "scripts/sync.py").is_file())
-        self.assertIn("SessionStart", json.loads((up.PLUGIN / "hooks/hooks.json").read_bytes())["hooks"])
+
+    def test_native_marketplace_only(self):
+        current = json.loads((up.PLUGIN / "plugin.json").read_bytes())
+        legacy = json.loads((up.PLUGIN / ".codex-plugin/plugin.json").read_bytes())
+        for section in (current, current["extensions"]["com.openai"], legacy):
+            self.assertNotIn("hooks", section)
+        for file in ("scripts/sync.py", "hooks/hooks.json"):
+            self.assertFalse((up.PLUGIN / file).exists())
 
 
 if __name__ == "__main__":

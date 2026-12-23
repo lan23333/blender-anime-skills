@@ -57,4 +57,4 @@ description: "用 Blender 从设定图制作完整角色或 Q 版模型，接手
 
 ## 插件更新
 
-在插件根目录运行 python -I -B -X utf8 scripts/sync.py --status 查看本地状态，用 --check 立即检查正式版。通过 GitHub 安装时，信任 SessionStart 后在新会话中每天检查一次。离线安装保持手动更新。上游整合由仓库工作流处理，版本和来源见 [sources.json](../../sources.json)。更新不修改 Blender 工程、MCP 或信任记录。
+通过 GitHub 安装时，由 Codex 原生插件市场跟踪默认分支。用户要求立即更新时运行 `codex plugin marketplace upgrade lan23333-blender`，再用 `codex plugin list -m lan23333-blender --json` 核实已安装版本和启用状态。只查询版本时直接运行第二条命令。ZIP 安装需手动更新。上游整合由仓库工作流处理，来源见 [sources.json](../../sources.json)。
