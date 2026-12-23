@@ -28,3 +28,10 @@ description: "用 Blender 按三视图、正侧背设定或脸部特写搭建角
 重开保存版本，按原比例输出正侧背、左右中间角、仰俯与所需局部。连续转头查看遮挡变化，按用途加半闭、偏视和目标镜头。游戏交付再核对实际 LOD 与运行时光照。报告参考取舍、改了什么、哪些角度仍有偏差、未测条件和文件位置。需要正式导出回读或独立复评时转[交付验收](../review/SKILL.md)。
 
 查做法来源或回看画面时用[教程与证据范围](references/sources.md)。练法和检查角度可按设计调整。
+
+
+## 专项工具
+
+由主视图锁定镜头和比例，按校准视图比较轮廓。不要用自动拟合覆盖已确认的五官。
+
+按任务选择 [blender-image-to-3d](../../library/skills/blender-image-to-3d/GUIDE.md)、[参考图匹配](../../library/skills/references/reference-image-match.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

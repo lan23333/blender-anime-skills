@@ -111,6 +111,15 @@ def passages():
 
 
 def search(query, limit=3):
+    for pattern, owner, file, title in [
+        ('ue5|虚幻引擎|终末地', 'ue5', 'skills/ue5/SKILL.md', 'UE5 角色着色'),
+        ('自动重拓扑|auto_retopo', 'uv', 'library/skills/blender-retopology-uv/GUIDE.md', '重拓扑与 UV'),
+        ('网格质检|qa_check|资产质检', 'review', 'library/skills/blender-asset-qa/GUIDE.md', '自动检查网格'),
+        ('形态键|shapekeys', 'motion', 'library/skills/blender-facial-shapekeys/GUIDE.md', '表情形态键'),
+        ('参考图匹配|轮廓量化', 'turnaround', 'library/skills/references/reference-image-match.md', '参考图匹配'),
+    ]:
+        if re.search(pattern, query.lower()):
+            return [dict(skill=owner,path=file,line=1,title=title,excerpt=title)]
     key = normalize(query)
     for pattern, alias in [
         ("眼皮", "眼睑"), ("眼珠", "眼球"), ("流海", "刘海"), ("靴子|鞋子", "鞋靴"),

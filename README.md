@@ -1,5 +1,7 @@
 # Blender 二次元实操
 
+1.8.0 整合了 [UE5 角色着色](plugins/blender-anime/skills/ue5/SKILL.md)、14 个 Blender 技能和参考图匹配资料。保留 13 个专项入口。外部工具按需调用，不重复注册。详见[来源锁定记录](plugins/blender-anime/sources.json)和 [UE5 离线目录](plugins/blender-anime/ue5-catalog.html)。
+
 用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。1.7.0 新增[人体与动作修正](plugins/blender-anime/skills/corrections/SKILL.md)，提供绑骨检查、四肢截面测量和[全流程复测清单](plugins/blender-anime/skills/corrections/references/pipeline.md)。
 
 1.6.0 新增[下巴与嘴唇三视角对照](plugins/blender-anime/skills/turnaround/references/jaw-lips.md)和形态键对照渲染工具。可按“脸太尖”“嘴唇太厚”“笑起来嘴角夹住”定位。另有[肩到腕的造型与变形排查](plugins/blender-anime/skills/character/references/arm-anatomy.md)和只读截面工具。支持按症状查找操作段落，补充了侧视眼面歪斜、板眼偏视和球眼眨眼的排查步骤。
@@ -32,6 +34,16 @@ codex plugin add blender-anime@lan23333-blender
 插件装在 Codex 里。要编辑 `.blend` 文件还需在本机安装 Blender。单独浏览目录时，直接用浏览器打开下载的 HTML 即可。检索、三维预览和示例下载都能离线使用，打开外部教程或原片链接时才需要联网。
 
 ![离线任务目录，可选制作、修复或只检查，复制任务到 Codex](plugins/blender-anime/assets/catalog.png)
+
+## 更新与审查
+
+通过 GitHub 插件源安装后，可在 Codex 的 /hooks 中审阅 Blender Anime 的 SessionStart。信任后，每隔 24 小时在新会话检查一次 GitHub 最新稳定版。更新器需要 Python 3.11+ 和 Codex CLI，仅更新当前 Codex 环境。安装前比对发布标签与插件源文件。若钩子发生变化，请重新审阅。ZIP 安装请手动下载新版。
+
+在插件根目录运行 `python -I -B -X utf8 scripts/sync.py --status` 查看状态，使用 `--check` 立即检查。检查不修改 Blender 工程、MCP 设置或信任记录。
+
+[GitHub Actions](https://github.com/lan23333/blender-anime-skills/actions/workflows/upstream.yml) 每天 UTC 11:23 及手动触发时检查 UE5 Anime、EL4CTEO/blender-skills、arjun988/blender-skills 和 majidmanzarpour/blender-game-skills。仅同步已选模块。兼容白名单包括指南版本号和补齐 Markdown 文件末尾换行。测试和打包通过后自动发布补丁版。同一来源同时存在其他改动时，整组进入审查。
+
+脚本、操作指令、许可证、路径、资源或本地修改冲突进入 PR。审查者检查 upstream-review.json 和实际差异，处理映射并移除报告后再发布。工作流不自动批准 PR，也不在待审分支执行新脚本。上游授权文本见插件内 library 目录。Blender MCP 由用户单独安装。
 
 ## 只知道哪里看着不对
 

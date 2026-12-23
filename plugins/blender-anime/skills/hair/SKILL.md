@@ -21,3 +21,10 @@ description: "在 Blender 中按参考制作或改造二次元刘海、马尾、
 按需看[截面和接缝详解](references/hair.md)。[发束工程](assets/strands.blend)和[生成脚本](scripts/build_strands.py)可查实现，生成脚本仅用于独立场景。[课程参考](../guide/references/lookup.md)另列。
 
 按设定验收时用[交付验收](../review/SKILL.md)核对主发束与脸部遮挡，回读导出确认截面。
+
+
+## 专项工具
+
+二次元刘海和马尾用本专项控制发片轮廓。仅在需要毛发曲线、绒毛或游戏发卡时使用 groom，保留原发束。
+
+按任务选择 [blender-hair-grooming](../../library/skills/blender-hair-grooming/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

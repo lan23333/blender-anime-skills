@@ -22,3 +22,10 @@ description: "在 Blender 复查和修正已有动漫角色的人体比例、肌
 保存版本可用 [rig_audit.py](scripts/rig_audit.py) 查绑定和权重、[section_profile.py](scripts/section_profile.py) 测肢体截面、[contact_trace.py](scripts/contact_trace.py) 追踪鞋底标记。用法与证据边界分别见绑骨、截面和动作专项。需要快速检查已有角色时按问题只运行相关工具。复测前核对文件、动作来源、左右侧屈伸角与步相，报告里标出相同姿态的重复采样。
 
 按问题记录「基准 → 最明显的帧和视角 → 证据支持的原因 → 改动 → 同条件复测和剩余疑点」。区分已观察与推测，标明测试覆盖到工程、回读还是实机。需要整体验收时再用[交付验收](../review/SKILL.md)。
+
+
+## 专项工具
+
+先核对当前工程和用户指定的交付目标。
+
+按任务选择 [blender-character-rigging](../../library/skills/blender-character-rigging/GUIDE.md)、[blender-asset-qa](../../library/skills/blender-asset-qa/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

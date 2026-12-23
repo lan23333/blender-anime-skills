@@ -23,3 +23,10 @@ description: "在 Blender 的 EEVEE 或 Cycles 中搭建、修复 NPR 卡通材�
 用目标引擎渲染并打开保存图，验证视图变换、分辨率、透明背景和依赖。交付新版工程、所需贴图和用户要求的成片，说明光向由谁驱动。更多排查见[分支诊断](references/shading.md)。[课程参考](../guide/references/lookup.md)按需查看。
 
 核对成片与定稿时，按[交付验收](../review/SKILL.md)区分几何、材质与镜头偏差。
+
+
+## 专项工具
+
+先保留脸部阈值、ILM、发束高光与原材质输出。仅对副本试用 toon_setup，固定机位和灯光比较。引擎端问题交给 [UE5](../ue5/SKILL.md)。
+
+按任务选择 [blender-stylized-npr](../../library/skills/blender-stylized-npr/GUIDE.md)、[lookdev](../../library/skills/lookdev/GUIDE.md)、[anime-style](../../library/skills/anime-style/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

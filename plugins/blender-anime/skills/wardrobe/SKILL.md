@@ -19,3 +19,10 @@ description: "用 Blender 为角色制作或修改衣壳、肩袖、裙褶、腰
 需要细节时读[起形与配饰](references/wardrobe.md)或[裙褶结构](references/pleats.md)。[示例工程](assets/pleats.blend)及[生成脚本](scripts/build_pleats.py)仅作独立对照。[课程参考](../guide/references/lookup.md)另列。
 
 需要验收时按[交付验收](../review/SKILL.md)复查甲片、衣缝、裙褶与鞋跟，涉及换装时实测切换。
+
+
+## 专项工具
+
+先核对当前工程和用户指定的交付目标。
+
+按任务选择 [hand-painted-style](../../library/skills/hand-painted-style/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

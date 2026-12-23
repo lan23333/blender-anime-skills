@@ -1,0 +1,4 @@
+interface:
+  display_name: "UE5 二次元角色着色"
+  short_description: "按次次先生课程分集查找主题，搭建和排查原创角色的脸、发束、衣料、边光与描边"
+  default_prompt: "用 $blender-anime:ue5 检查我的 UE5 原创角色，定位脸部阴影和发束高光问题，给出节点改法与同机位复检步骤。"

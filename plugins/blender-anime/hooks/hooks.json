@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I -B -X utf8 \"${CLAUDE_PLUGIN_ROOT}/scripts/sync.py\" --session",
+            "timeout": 8
+          }
+        ]
+      }
+    ]
+  }
+}

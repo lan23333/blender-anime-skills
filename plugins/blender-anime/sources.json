@@ -1,0 +1,26 @@
+{
+  "repositories": {
+    "lan23333/ue5-anime-skills": "dfa302ce34c0f3414d08fe2dfdc6dd7bb7341f1c",
+    "EL4CTEO/blender-skills": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "arjun988/blender-skills": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "majidmanzarpour/blender-game-skills": "f5a1a73aad4a75911185df76dcafd60b1a506c6d"
+  },
+  "modules": {
+    "blender-core": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "blender-hair-grooming": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "blender-stylized-npr": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "blender-asset-qa": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "blender-sculpting": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "blender-retopology-uv": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "blender-facial-shapekeys": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "blender-character-rigging": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "anime-style": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "character-artist": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "hand-painted-style": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "texture-workflow": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "lookdev": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "references": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "blender-image-to-3d": "f5a1a73aad4a75911185df76dcafd60b1a506c6d"
+  },
+  "notes": []
+}

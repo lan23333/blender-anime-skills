@@ -94,7 +94,7 @@ def check_plugin(files):
             for link in re.findall(r"\]\(([^)]+)\)", data.decode()):
                 if link.startswith(("https://", "#")):
                     continue
-                path = (PLUGIN / name).parent / link
+                path = (PLUGIN / name).parent / link.partition("#")[0]
                 require(path.resolve().relative_to(PLUGIN).as_posix() in files, f"{name} -> {link}")
         if name.endswith(".py"):
             compile(data, name, "exec")
@@ -125,7 +125,7 @@ def main():
         require(not path.is_symlink() and path.resolve().is_relative_to(PLUGIN), str(path))
         if not path.is_file() or "__pycache__" in path.parts:
             continue
-        require(path.suffix in {".json", ".html", ".md", ".yaml", ".py", ".blend", ".png", ".svg"}, str(path))
+        require(path.suffix in {".json", ".html", ".md", ".yaml", ".py", ".blend", ".png", ".svg", ".txt"}, str(path))
         files[path.relative_to(PLUGIN).as_posix()] = path.read_bytes()
 
     # In the archive, the plugin itself is at the root.

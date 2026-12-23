@@ -25,3 +25,10 @@ description: "在 Blender 中按设定图制作或调整动漫角色灰模、Q �
 保存新版本，用[同一组机位](../guide/references/workflow.md)对照正、侧、四分之三脸和目标表情。说明只有单张参考时推断的深度。需要更细的眼部拓扑时查[三种眼睛结构](references/shape.md)。[课程参考](../guide/references/lookup.md)按需查看。
 
 需要按定稿验收时，用[叠图检查](../review/SKILL.md)核对五官、耳根和颈肩，单列多视图矛盾。
+
+
+## 专项工具
+
+先按设定确认面部体积。雕刻、拓扑变化要在形态键之前完成。已有表情时保持顶点顺序。
+
+按任务选择 [character-artist](../../library/skills/character-artist/GUIDE.md)、[blender-sculpting](../../library/skills/blender-sculpting/GUIDE.md)、[blender-facial-shapekeys](../../library/skills/blender-facial-shapekeys/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

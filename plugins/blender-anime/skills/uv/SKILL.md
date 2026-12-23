@@ -20,3 +20,10 @@ description: "在 Blender 中为角色和小物切缝展 UV，修复图案双侧
 交付更新的工程、必要的迁移贴图或导出文件，列明对象、UV 名称和保留复用区。命令与操作见[开缝和排查](references/uv.md)。若只剩颜色边界问题转[贴图](../paint/SKILL.md)。[课程参考](../guide/references/lookup.md)按需查看。
 
 需要验收导出时，按[交付验收](../review/SKILL.md)回读正式文件，复查各级网格使用的 UV 与材质槽。
+
+
+## 专项工具
+
+已绑定或有形态键、手绘图的模型先检查依赖，在副本验证重拓扑及 UV 迁移。
+
+按任务选择 [blender-retopology-uv](../../library/skills/blender-retopology-uv/GUIDE.md)、[texture-workflow](../../library/skills/texture-workflow/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

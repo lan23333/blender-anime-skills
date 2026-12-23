@@ -1,0 +1,73 @@
+name: Sync Blender Anime
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: blender-anime-upstream
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.repository == 'lan23333/blender-anime-skills' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Compare pinned sources
+        id: sync
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 tools/upstream.py --mode safe
+      - name: Validate compatible changes and build the archive
+        run: |
+          python3 tools/test_find_task.py
+          python3 tools/test_upstream.py
+          python3 tools/package.py
+          git diff --check
+      - name: Publish compatible patch
+        if: steps.sync.outputs.version != ''
+        env:
+          VERSION: ${{ steps.sync.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test ! -e upstream-review.json
+          git add -u plugins/blender-anime
+          git commit -m "v$VERSION Sync compatible upstream metadata"
+          git tag "v$VERSION"
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/v$VERSION"
+          gh release create "v$VERSION" --verify-tag --title "Blender Anime v$VERSION" --generate-notes dist/blender-anime-plugin.zip dist/blender-anime-catalog.html dist/SHA256SUMS.txt
+      - name: Prepare review without executing incoming scripts
+        if: steps.sync.outputs.pending == 'true'
+        id: review
+        env:
+          UPSTREAM_HEADS: ${{ steps.sync.outputs.heads }}
+        run: python3 tools/upstream.py --mode review
+      - name: Open review PR
+        if: steps.review.outputs.id != ''
+        env:
+          BRANCH: review/upstream-${{ steps.review.outputs.id }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh pr list --state all --head "$BRANCH" --json number --jq '.[].number' | grep -q '[0-9]'; then
+            echo "Already reviewed or open: $BRANCH" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git add -u plugins/blender-anime
+            git add upstream-review.json
+            git commit -m "Review upstream changes before integration"
+            git push origin "HEAD:refs/heads/$BRANCH"
+          fi
+          gh pr create --base main --head "$BRANCH" --title "Review Blender Anime upstream changes" --body "See upstream-review.json and the diff. Review changed behavior and licenses, resolve path conflicts, remove the report, bump both manifests and run the release tests before publishing." | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report pinned revisions
+        env:
+          HEADS: ${{ steps.sync.outputs.heads }}
+        run: echo "$HEADS" >> "$GITHUB_STEP_SUMMARY"

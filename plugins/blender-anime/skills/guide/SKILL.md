@@ -47,3 +47,14 @@ description: "用 Blender 从设定图制作完整角色或 Q 版模型，接手
 ## 验收和交付
 
 重新打开保存版本，核对改动对象、外部依赖与最终文件。复现最初的失败条件。提供成品路径、最能说明效果的对比、未验证项。几何预览只能验证形状，颜色和运动分别用实际材质和时间线检查。
+
+
+## 专项工具
+
+当前场景有未保存编辑时，先通过全局 Blender MCP 核对工程与目标。后台工具只处理已保存副本。跨引擎交付先核对 UV、材质槽、法线和遮罩通道，再进入 [UE5 着色](../ue5/SKILL.md)。
+
+按任务选择 [blender-core](../../library/skills/blender-core/GUIDE.md)、[anime-style](../../library/skills/anime-style/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。
+
+## 插件更新
+
+在插件根目录运行 python -I -B -X utf8 scripts/sync.py --status 查看本地状态，用 --check 立即检查正式版。通过 GitHub 安装时，信任 SessionStart 后在新会话中每天检查一次。离线安装保持手动更新。上游整合由仓库工作流处理，版本和来源见 [sources.json](../../sources.json)。更新不修改 Blender 工程、MCP 或信任记录。

@@ -38,3 +38,10 @@ description: "验收 Blender 二次元角色、道具和动画交付物。用于
 4. 无法独立派审时说明原因，可另开干净场景、打乱版本显示顺序自行复核或提供人工复核资料。注明同一制作者仍有偏差风险，独立复评未完成。技术通过不能替用户批准或发布。
 
 按[验收与复测报告模板](references/report.md)汇总。区分已测、未测、不适用和待确认，先报影响交付的发现。
+
+
+## 专项工具
+
+分别记录网格检查和定稿叠图结果。轮廓指标不能替代神态验收。检查只读，不自动修模。
+
+按任务选择 [blender-asset-qa](../../library/skills/blender-asset-qa/GUIDE.md)、[blender-image-to-3d](../../library/skills/blender-image-to-3d/GUIDE.md)、[参考图匹配](../../library/skills/references/reference-image-match.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

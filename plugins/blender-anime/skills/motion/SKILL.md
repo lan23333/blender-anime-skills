@@ -23,3 +23,10 @@ description: "为 Blender 原创角色或用户提供的模型设置骨架、修
 需要更细的骨链或节奏设置时读[绑定和循环](references/motion.md)。[课程参考](../guide/references/lookup.md)按需查看。
 
 要求验收动画或游戏包时，按[交付验收](../review/SKILL.md)复查姿态切换、支撑期足底世界坐标和实际交付版本。
+
+
+## 专项工具
+
+先检查已有骨架、动作和权重。只在新角色或指定副本上自动生成绑定，复测极限姿态。
+
+按任务选择 [blender-character-rigging](../../library/skills/blender-character-rigging/GUIDE.md)、[blender-facial-shapekeys](../../library/skills/blender-facial-shapekeys/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。

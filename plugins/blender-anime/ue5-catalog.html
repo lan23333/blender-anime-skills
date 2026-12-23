@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>UE5 二次元角色着色 · 次次先生公开课索引</title>
+<style>
+:root{--ink:#172e46;--soft:#53677e;--brand:#155e75;--line:#dce4ec;--tint:#e3f4f5;--paper:#f6f9fc}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;background:#fff;color:var(--ink)}
+button,input,a{font:inherit;color:inherit}
+button,a{cursor:pointer;text-decoration:none}
+button{background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2985a5;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+svg{display:block}
+.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.action,.link,.logo,.line,.topic,.search,.caption,.title,.brand,.clips a,.chips,.status{display:flex;align-items:center;gap:8px}
+.action,.link,.clips a{color:var(--brand);font-weight:600;font-size:14px;white-space:nowrap}
+.action{border:1px solid var(--line);border-radius:8px;padding:7px 13px;background:white;justify-content:center}
+.primary{background:var(--brand);color:white;border-color:transparent}
+.action:hover{background:#edf6fa}
+.primary:hover{background:#0f485b}
+.link:hover,.clips a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line)}
+.brand,.layout{width:min(100% - 72px,1360px);margin:auto}
+.brand{height:78px;gap:26px}
+.logo{gap:12px;margin-right:auto}
+.logo svg{width:39px;height:39px}
+h1{font-size:21px;letter-spacing:.02em}
+.layout{display:grid;grid-template-columns:minmax(268px,24%) minmax(0,1fr);gap:clamp(28px,3.3vw,50px);padding-top:28px}
+aside{border-right:1px solid var(--line);padding-right:clamp(20px,2vw,32px)}
+.search{height:44px;color:var(--soft);border:1px solid #c8d3df;border-radius:9px;padding:0 11px;font-size:14px}
+.search:focus-within{box-shadow:0 0 0 2px var(--brand)}
+.search input{color:var(--ink);width:0;flex:1;border:0;outline:0}
+.search input::placeholder{color:#63778d}
+kbd{font:14px/20px "Segoe UI",sans-serif;min-width:21px;text-align:center;border:1px solid var(--line);border-radius:4px}
+.chips{gap:6px;flex-wrap:wrap;margin:12px 0 24px}
+.chips button{font-size:12px;color:var(--soft);background:var(--paper);border-radius:6px;padding:4px 8px}
+.chips button:hover,.chips button.active{background:var(--tint);color:var(--brand)}
+.line,.caption,.title,.status{justify-content:space-between}
+.line{margin:0 6px 9px;font-size:16px;font-weight:700}
+.line span{font-size:13px;font-weight:400;color:var(--soft)}
+.topic{width:100%;text-align:left;padding:8px 11px;border-radius:7px;gap:12px;margin:1px 0}
+.topic:hover{background:var(--paper)}
+.topic small,.duration,output,.clips a{font-variant-numeric:tabular-nums}
+.topic small,.duration{font-size:13px;color:var(--soft)}
+.topic small{width:28px}
+.duration{margin-left:auto}
+.topic[aria-current]{color:#0d5665;background:#dff2f2;font-weight:700}
+.topic[aria-current] small,.topic[aria-current] .duration{color:inherit}
+.topic[aria-current]{box-shadow:inset 3px 0 #0e8290}
+#error{font-size:14px;color:var(--soft);margin:8px}
+#studio{border:1px solid #d5e0e9;border-radius:14px;overflow:hidden}
+#stage{background:linear-gradient(#e3ebf6,#f2f7fd 74%,#e2ebf6);position:relative;isolation:isolate;cursor:ew-resize;touch-action:pan-y}
+#stage::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(#adc0d8 0.8px,transparent 1px);background-size:16px 16px;mask-image:linear-gradient(#0008,transparent 91%)}
+.caption{padding:14px 19px 0;position:relative;font-size:13px;color:#415874;gap:7px}
+.caption strong{font-size:15px;color:var(--ink)}
+.caption span{margin-right:auto;display:flex;align-items:center;gap:4px}
+.caption button{display:flex;align-items:center;gap:5px;padding:3px 6px;border-radius:6px}
+.caption button:hover{background:white}
+.balls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:92%;max-width:896px;margin:0 auto;padding:3px 0 16px}
+.swatch{position:relative;text-align:center;user-select:none}
+canvas{display:block;width:84%;height:auto;margin:auto;position:relative}
+.shadow{position:absolute;left:7%;top:calc(81.2% - 24px);width:92%;height:15%;transform:translateX(var(--cast,8%));background:radial-gradient(ellipse,#48557550,transparent 68%);filter:blur(4px)}
+.shadow::after{content:"";position:absolute;top:36%;left:12%;width:64%;height:46%;border-radius:50%;background:#252f5766;transform:translateX(calc(-1 * var(--cast)))}
+.swatch button{display:inline-flex;align-items:center;gap:6px;position:relative;padding:2px 10px;color:#405677;font-size:14px;font-weight:600;border-radius:6px}
+.swatch button:hover{background:white}
+.swatch button[aria-current]{color:#104f63;background:#ffffffda;box-shadow:0 1px 3px #55669921}
+.swatch button::before{content:"";height:8px;width:8px;background:var(--dot);border-radius:50%}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;padding:16px 4%;border-top:1px solid #dce5ef}
+.controls label{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-size:14px}
+output{font-size:13px;color:var(--brand);min-width:36px;text-align:right;font-weight:600}
+input[type=range]{appearance:none;width:100%;margin:-10px 0;height:25px;cursor:pointer;background:linear-gradient(to right,var(--brand) var(--fill),#dce6ef var(--fill)) center / 100% 5px no-repeat;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;border:2px solid white;background:var(--brand);box-shadow:0 0 0 1px #155e7550}
+input[type=range]::-moz-range-thumb{background:var(--brand);border-radius:50%;border:2px solid white}
+article{padding:26px 0 0}
+h2{font-size:26px;line-height:1.35}
+h2 span{color:var(--brand);margin-right:12px}
+.title>.link{margin-left:auto}
+#goal{margin:4px 0 18px;color:var(--soft)}
+#practice{background:#edf6f7;border-left:3px solid #2a8591;padding:16px 20px;display:flex;align-items:center;gap:20px;border-radius:0 8px 8px 0}
+#practice h3{color:var(--brand);font-size:15px;margin:0 0 4px}
+#practice .action{margin-left:auto}
+details{margin-top:10px;font-size:14px;color:var(--soft)}
+summary{cursor:pointer;color:var(--brand);font-weight:600;width:fit-content}
+details p{margin-top:6px;max-width:72ch}
+h3{font-size:18px}
+#notes{margin:24px 0 5px}
+.clips{list-style:none;padding:0;margin:0}
+.clips li{display:flex;align-items:flex-start;gap:18px;border-bottom:1px solid var(--line);padding:11px 0}
+.clips li.selected{background:#fff4d9}
+.clips a{margin-top:1px}
+.status{color:var(--soft);font-size:13px;flex-wrap:wrap;padding:18px 0 34px}
+dialog{width:min(92vw,540px);border:none;border-radius:14px;box-shadow:0 8px 32px #13294236;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#14273e65}
+dialog p{margin:12px 0}
+textarea{width:100%;padding:14px;font:14px/1.7 Consolas,"Microsoft YaHei",sans-serif;border:none;background:var(--paper);border-radius:8px;resize:vertical;color:var(--ink)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#162f43;color:white;padding:8px 18px;border-radius:8px;white-space:nowrap}
+#toast:empty{display:none}
+@media(max-width:1100px){
+.brand,.layout{width:calc(100% - 40px)}
+.layout{grid-template-columns:248px minmax(0,1fr);gap:22px}
+.topic{font-size:14px;gap:6px}
+.chips button{padding:4px 6px}
+.controls{gap:3%;padding:16px 3%}
+.controls label{grid-template-columns:1fr auto;gap:8px}
+input[type=range]{grid-area:2/1/3/3}
+}
+@media(max-width:830px){
+.brand,.layout{width:calc(100% - 32px)}
+.layout{display:block;padding-top:14px}
+.brand{height:64px}
+.brand>.link,kbd{display:none}
+aside{padding:0;border-right:0}
+.chips{margin:8px 0}
+.line{margin:0;font-size:14px}
+nav{display:flex;overflow:auto;gap:4px;margin:4px 0 12px;padding:3px 0;scrollbar-width:thin}
+.topic{white-space:nowrap;background:var(--paper);width:auto;padding:7px 10px}
+.topic small{width:auto}
+.topic[aria-current]::after,.duration{display:none}
+.topic[aria-current] small{margin:0}
+}
+@media(max-width:600px){
+body{font-size:14px}
+.brand{gap:5px}
+.logo{gap:7px}
+.logo svg{width:31px;height:31px}
+h1{font-size:16px;letter-spacing:0}
+.action{font-size:13px;padding:6px 9px}
+.brand .i,.caption span .i{display:none}
+.caption{padding:9px 9px 0;font-size:11px}
+.caption strong{font-size:13px}
+.balls{width:100%;padding:7px 0 10px}
+.swatch button{font-size:12px;padding:2px 6px;gap:4px}
+canvas{width:94%}
+.shadow{top:calc(81.2% - 22px)}
+.controls{gap:6%;padding:11px 4% 16px}
+.controls label{font-size:12px;gap:12px 0}
+output{font-size:12px;min-width:28px}
+article{padding-top:18px}
+h2{font-size:21px}
+.title .link{font-size:12px}
+#practice{display:block;padding:12px 14px}
+#practice .action{margin:10px 0 0}
+.clips li{gap:10px}
+.clips a{font-size:13px;gap:3px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="m10 7 7 5-7 5Z"/></symbol>
+</svg>
+<header><div class="brand">
+<div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#155E75"/>
+  <circle cx="30" cy="34" r="21" fill="#8ADFE2"/>
+  <path d="M10 40a21 21 0 0 0 40-13C42 46 21 50 10 40Z" fill="#419BAA"/>
+  <path d="M10 29q10-5 22 3l-5 1 7 5C20 30 11 35 9 36Z" fill="#fff"/>
+  <path d="M46 5C44 15 41 19 32 21c9 1 12 5 14 15 2-10 5-14 14-15C51 19 48 15 46 5Z" fill="#fff" stroke="#155E75" stroke-width="2"/>
+</svg>
+<h1>UE5 二次元角色着色</h1></div>
+<a class="link" target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV17fBFB4EFX/">次次先生公开课<svg class="i"><use href="#ext"/></svg></a>
+<button class="action" id="install"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>安装插件</button>
+</div></header>
+<div class="layout">
+<aside>
+<label class="search"><svg class="i"><use href="#search"/></svg><input type="search" id="query" aria-label="搜索症状、节点、分集或本课 B 站链接" placeholder="症状、节点、P 号或原片链接"><kbd>/</kbd></label>
+<div class="chips"><button>高光碎</button><button>刘海遮眼</button><button>描边太粗</button></div>
+<div class="line">分集目录<span id="count" aria-live="polite"></span></div>
+<nav aria-label="选择分集"></nav>
+<p id="error" role="status"></p>
+</aside>
+<main>
+<section id="studio" aria-label="材质球模拟，非 UE 实机画面">
+<div id="stage">
+<div class="caption"><strong>材质示意</strong><span><svg class="i" viewBox="0 0 24 24"><path d="M2 12h20M7 7l-5 5 5 5m10-10 5 5-5 5"/></svg>左右拖动调光</span>
+<button id="reset"><svg class="i" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>重置</button></div>
+<div class="balls">
+<div class="swatch" style="--dot:#ea8059"><div class="shadow"></div><canvas></canvas><button data-p="6">磨砂布料</button></div>
+<div class="swatch" style="--dot:#4f58c6"><div class="shadow"></div><canvas></canvas><button data-p="11">发丝高光</button></div>
+<div class="swatch" style="--dot:#7294ae"><div class="shadow"></div><canvas></canvas><button data-p="7">涂装金属</button></div>
+</div>
+</div>
+<div class="controls">
+<label>光向<input id="light" type="range" min="-90" max="90" value="-38"><output></output></label>
+<label>亮带<input id="band" type="range" min="0" max="100" value="44"><output></output></label>
+<label>描边<input id="edge" type="range" min="0" max="6" step="0.5" value="1"><output></output></label>
+</div>
+</section>
+<article>
+<div class="title"><h2><span id="part"></span><b id="name"></b></h2>
+<a id="video" target="_blank" rel="noopener" class="link"><svg class="i"><use href="#play"/></svg>原片 <span id="time"></span></a></div>
+<p id="goal"></p>
+<div id="practice"><div><h3>UE5 练习</h3><p id="exercise"></p><details><summary>检查步骤</summary><p id="tip"></p></details></div>
+<button class="action primary" id="prompt"><svg class="i"><use href="#copy"/></svg>复制 Codex 提示</button></div>
+<h3 id="notes">原片回看</h3>
+<ul class="clips"></ul>
+<div class="status"><span>次次先生公开课画面摘记。时间为采样点，点击需联网。练习与材质示意由本项目设计。</span><a class="link" href="https://github.com/lan23333/ue5-anime-skills" target="_blank" rel="noopener">GitHub<svg class="i"><use href="#ext"/></svg></a></div>
+</article>
+</main>
+</div>
+<dialog aria-labelledby="dialogTitle">
+<div class="title"><h3 id="dialogTitle"></h3><button class="action" id="close">关闭</button></div>
+<p id="help"></p><textarea aria-label="可复制文本" readonly rows="4"></textarea>
+<button class="action primary" id="copyText">复制命令</button>
+</dialog>
+<div role="status" id="toast"></div>
+<script>
+"use strict";
+const rows=[{"p":1,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=1","title":"前言","duration":"09:04","goal":"锁定目标机位与曝光，存基线","keys":"起步 入门 基线 相机 FOV 曝光","task":"为我的原创角色列一份拍摄基准图的清单，说明应锁定哪些相机、灯光和后处理参数。","clips":[{"clock":"04:28","t":268,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=1&t=268","note":"白板将概念、学习动机、学习方法和实际应用连成循环。"},{"clock":"05:52","t":352,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=1&t=352","note":"材质图按框拆成较小的功能组，预览只看局部输出。"}],"practice":"先命名视觉结果，再隔离负责它的节点组。","tip":"锁定姿态、相机、曝光和分辨率。存一张原图，每次只切换一个节点组。换机位前把灯的方向和当前实例参数一起记下来。"},{"p":2,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=2","title":"拆分学习","duration":"17:19","goal":"分开比较底色、明暗、反射、线条","keys":"拆解 分层 参考图 还原","task":"把参考图拆成底色、明暗、反射和线条四层，列出每层可单独验证的一项猜想。","clips":[{"clock":"11:14","t":674,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=2&t=674","note":"头发高光下分出 KK 和 Matcap，AO、固有阴影与 Rim 另列。"},{"clock":"12:31","t":751,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=2&t=751","note":"面部另列眉毛透视，衣服分出褶皱、金属、AO 与动态高光。"}],"practice":"转灯和转镜头分开拍，辨别固定在贴图上的暗纹和会移动的光。","tip":"先截纯底色，再依次打开阴影、反射、轮廓。只转灯看投影，只转相机看高光。一直贴在同一处的深色区域再查底色与 AO。"},{"p":3,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=3","title":"逆推贴图功能","duration":"24:15","goal":"单通道灰阶与常量替换","keys":"通道不明 打包贴图 贴图拆分 RGBA sRGB TextureSample StaticComponentMaskParameter","task":"先只读核对贴图导入设置，再设计逐通道灰阶和常量替换测试，标出仍无法确认的通道。","clips":[{"clock":"15:45","t":945,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=3&t=945","note":"换入衣服数据图，在角色背面看灰阶纹路。"},{"clock":"17:16","t":1036,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=3&t=1036","note":"测试材质实例提供纹理参数和静态分量遮罩，单选 R 后在模型上看到头发区黑白分布。"},{"clock":"23:24","t":1404,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=3&t=1404","note":"白板将 LightMap 和参考截图联系起来。"}],"practice":"把同一遮罩投到实际网格，再与参考图上的接缝、褶皱或反光位置对照，避免仅凭贴图颜色命名通道。","tip":"建测试实例，将 R、G、B、A 逐个以灰阶接入 Unlit 的 Emissive。拿纯黑与纯白替换候选遮罩，比较受影响的部位和接缝。先确认数据贴图的 sRGB 设置。"},{"p":4,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=4","title":"皮肤材质","duration":"48:39","goal":"用手臂检查明暗交界与反光面积","keys":"皮肤发灰 皮肤发黑 亮边过曝 Fresnel VertexNormalWS PixelNormalWS DotProduct Lerp","task":"皮肤亮边冲淡了裙下阴影。请画出角度遮罩和 AO 的两种混合顺序，说明怎么用手臂做对照。","clips":[{"clock":"33:40","t":2020,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=4&t=2020","note":"皮肤实例同时有底色、相机方向与光照相关参数，右侧在实际腿部检查裙下投影和曝光。"},{"clock":"40:11","t":2411,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=4&t=2411","note":"Rim 的遮罩调整函数分别暴露平滑度和偏移量，颜色另设参数。"},{"clock":"47:35","t":2855,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=4&t=2855","note":"相机向量与顶点世界法线点乘，反相再调遮罩。先混合边缘颜色，随后再用反相遮罩混合 AO 色。"}],"practice":"先只看 1−dot(N,V) 的灰阶范围。隔离边缘颜色与 AO 的混合顺序，防止裙边暗处被亮边整片抬高。这里的角度遮罩与 P15 的等距效果分开检查。","tip":"在手臂上用 1−saturate(dot(N,V)) 做角度遮罩，接 SmoothStep 控宽。分别在亮边前后混入 AO，观察暗处是否被亮边抬高。"},{"p":5,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=5","title":"衣服知识点拆分","duration":"17:47","goal":"标出布、皮、金属分区","keys":"材质分区 皮革 皮肤和黑衣一样亮 金属度 Metallic","task":"衣服和皮肤一样亮。先读材质槽和分区遮罩，说明怎么隔离布、皮革与金属。","clips":[{"clock":"11:32","t":692,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=5&t=692","note":"白板针对示例衣料将 _D 的 RGB 归为底色、A 归为 AO；_P 的 R、B、A 分别标注金属度、细节阴影或 AO、光泽度。此帧未给 G 下结论。"},{"clock":"13:35","t":815,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=5&t=815","note":"参考图上圈出袖口、胸前和裙摆的局部变化。"},{"clock":"17:01","t":1021,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=5&t=1021","note":"整理后将褶皱关联到法线 RG 和 _P.B，将 KK 与 Matcap 分到两种不同风格的动态高光。"}],"practice":"用平法线和纯白 AO 分别替换，判断褶皱靠方向变化还是固定明暗。把示例的通道约定当成待验证的猜测。","tip":"用纯色标注布、皮、金属的预期区域，逐个比对材质槽与贴图通道。先关反射看暗纹，再切至平法线检查褶皱是否还在。"},{"p":6,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=6","title":"衣服基础材质","duration":"21:29","goal":"关高光核对暗部褶皱","keys":"褶皱丢失 衣服发黑 法线贴图 NormalMap AppendVector","task":"衣服褶皱消失了。请检查法线 RG 的解码与 Z 分量重建，设计平法线和纯白 AO 两组对照。","clips":[{"clock":"03:13","t":193,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=6&t=193","note":"衣服材质图中，金属区域遮罩有独立的平滑控制。"},{"clock":"15:53","t":953,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=6&t=953","note":"采样法线的 R、G 分量，Append 合成二维向量送入 DeriveNormalZ，并单独预览。"},{"clock":"19:19","t":1159,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=6&t=1159","note":"材质实例和角色躯干并排，检查肩带、胸前褶皱与腰带。"}],"practice":"先确认采样器是否把法线解码到有符号范围。若原始线性 RG 为 0–1，先映射到 −1 至 1 再重建 Z。若 Normal 采样已经得到完整单位向量，直接使用。","tip":"预览法线 RG，确认采样类型。只有原始线性数据才先乘 2 减 1，再用 AppendVector 和 DeriveNormalZ 重建。换回平法线对照，检查左右 UV 岛。"},{"p":7,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=7","title":"衣服质感","duration":"41:48","goal":"同灯旋转比较反射宽度","keys":"布料像塑料 金属发黑 反射 Roughness TransformVector","task":"布料像塑料。请分别检查粗糙度、GGX 和 Matcap，给出转灯与转镜头两种验证方法。","clips":[{"clock":"16:42","t":1002,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=7&t=1002","note":"底色与阴影色送入颜色混合函数，遮罩在进入前反相。"},{"clock":"27:09","t":1629,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=7&t=1629","note":"GGXSpecular 接收法线、经过空间变换的光向量和由光泽度反相得到的粗糙度，结果乘 AO 遮罩。"},{"clock":"34:37","t":2077,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=7&t=2077","note":"相机位置减世界位置并归一化，配合上方向和叉积构建基向量。"},{"clock":"38:52","t":2332,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=7&t=2332","note":"MatcapUV 用于采样，贴图颜色再乘色彩参数和两个遮罩的乘积。"}],"practice":"将 GGX 与 Matcap 分别单独输出。转灯看第一路、转视角看第二路，最后检查 AO 是否误伤金属亮面。不要把 P5 的白板候选算法全当成这节的最终接线。","tip":"固定镜头旋转主灯，再固定灯转镜头。若金属整体发黑，先看环境反射。若布面太亮，分开关闭 GGX 与 Matcap，查是否两路叠满。"},{"p":8,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=8","title":"面部基础颜色","duration":"27:59","goal":"隔离腮红、眼窝与方向阴影","keys":"脸部阴影反向 脸部光照 鼻影翻转 转头跳变 SDF VertexColor 腮红","task":"转头后鼻影翻转。请区分贴图、头部坐标与光向的问题，单独标明超出课程画面范围的方案。","clips":[{"clock":"18:30","t":1110,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=8&t=1110","note":"鼻侧出现局部亮斑，实例中 AO 色、高光色等参数分开。"},{"clock":"19:45","t":1185,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=8&t=1185","note":"鼻部高光支路用 UV 的 U 分量限制区域，另建相机向量与顶点法线的点积遮罩。"},{"clock":"23:35","t":1415,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=8&t=1415","note":"Matcap 的 UV 经乘法和加法调整后进入贴图。"},{"clock":"25:10","t":1510,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=8&t=1510","note":"顶点色 R 反相进入唇部遮罩调整函数。"},{"clock":"27:36","t":1656,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=8&t=1656","note":"实例中调整 Matcap 和唇部遮罩，角色下唇只保留小亮点。"}],"practice":"给鼻和唇分别调面积与视角衰减。顶点色 R 全白时，反相后权重为零，应先查顶点色导入和 LOD，不要靠增加亮度补救。","tip":"先看纯底色和顶点色，再看鼻、唇两路遮罩。转镜头时只开一路，观察高光是否越界。若转头才跳变，再核对头部方向与光向是否同空间。"},{"p":9,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=9","title":"头发基础","duration":"38:46","goal":"先看整头体积与发根渐变","keys":"发根 发色 头发体积 头发扁平 法线混合 Normalize CrossProduct","task":"头发缺少整体明暗。请说明怎样分开查看基础法线和 Matcap 法线，并保留发根渐变。","clips":[{"clock":"05:48","t":348,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=9&t=348","note":"参考图与白板并排，头发高光拆出 KK 和 Matcap 两路。"},{"clock":"25:11","t":1511,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=9&t=1511","note":"顶点世界法线与变换到世界空间的另一组法线分别归一化，插值后送入点积和遮罩调整。"},{"clock":"33:55","t":2035,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=9&t=2035","note":"Matcap 坐标支路有独立法线混合参数，叉积得到的两个轴分别和混合法线点乘，再合成二维坐标。"},{"clock":"36:58","t":2218,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=9&t=2218","note":"Matcap 颜色经过分区和高光遮罩相乘，另见高光遮罩的幂次调整。"}],"practice":"分别输出基础明暗和 Matcap 所用的法线。插值权重试 0 和 1，找出是哪组法线让整片亮带变碎。","tip":"将两组法线各自归一化，再分别以混合权重 0 和 1 输出。用同机位比较主明暗与 Matcap 的边界，确认哪一路引入碎点。"},{"p":10,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=10","title":"头发细化","duration":"17:56","goal":"逐束验证遮罩、UV 和发流","keys":"头发补光 点光源 MPC CollectionParameter AbsoluteWorldPosition","task":"头发局部补光不跟角色移动。请检查定位物、世界坐标和参数更新时间，说明多人同框怎样避免串色。","clips":[{"clock":"08:09","t":489,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=10&t=489","note":"自定义点光蓝图在构造脚本里取 Actor 位置，拆出 XYZ 组为线性颜色 RGB，写入材质参数集合。"},{"clock":"16:17","t":977,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=10&t=977","note":"白板画出以点光位置为中心的作用半径。"},{"clock":"16:35","t":995,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=10&t=995","note":"头发材质的 SphereMask 输出乘 AO，之后用平滑度和偏移量调整。"}],"practice":"用可移动定位物检查亮区是否跟随，先看球形遮罩灰阶，再叠加颜色。构造脚本只覆盖构造时的更新，游戏中移动还需更新参数。","tip":"把定位物世界位置和 AbsoluteWorldPosition 送入 SphereMask。先调半径、硬度，再乘 AO。移动角色和定位物，检查运行时参数是否同步。"},{"p":11,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=11","title":"头发高光","duration":"35:41","goal":"旋转相机检查亮带连续性","keys":"高光碎 碎高光 高光破碎 高光太碎 头发高光碎 亮带断裂 发丝 发束 各向异性 Kajiya Kay Power","task":"头发高光散成碎点。请按发流、位移遮罩和视角逐项排查，给出连贯亮带的接线与转镜头验收方法。","clips":[{"clock":"11:15","t":675,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=11&t=675","note":"预览球显示折线状亮带。变换后的向量与归一化相机向量点乘，随后可见平方和反相处理。"},{"clock":"20:46","t":1246,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=11&t=1246","note":"相机与顶点法线点积后进入遮罩调整，另一支出现位移贴图 T_Shift。"},{"clock":"21:41","t":1301,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=11&t=1301","note":"实例把 KK 强度形状、相机偏移、边缘过渡与 Matcap 参数分组，角色发束上可看到断续白带。"},{"clock":"32:06","t":1926,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=11&t=1926","note":"曲线编辑器和角色并排，发束亮带已带紫色倾向。"}],"practice":"先关 Matcap，用灰阶看 KK 的位置、宽度、分束和边缘过渡。再开 Matcap 补整体光泽，最后调颜色曲线。","tip":"将 Matcap 权重设为 0，单独预览发束方向与 T_Shift。位移先归零，再逐步恢复。固定灯转镜头，检查亮带是否跨 UV 接缝跳动，最后再补整体光泽。"},{"p":12,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=12","title":"眼睛透视","duration":"11:00","goal":"区分眼球视差与穿过刘海的可见性","keys":"眼球 眼睛扁平 眼球视差 POM 虹膜凹陷","task":"虹膜侧看越过眼睑。请从高度为零开始，逐项检查视差方向、通道和边界。","clips":[{"clock":"04:23","t":263,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=12&t=263","note":"EyeMask 纹理对象送进 ParallaxOcclusionMapping，高度比例先除以 100，最小与最大步数单独设置。"},{"clock":"05:59","t":359,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=12&t=359","note":"画面出现两组视差函数，绿色向量选择高度通道。"},{"clock":"07:08","t":428,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=12&t=428","note":"视差 UV 用于采样，纹理输出乘高光颜色参数。"}],"practice":"先让高度为零，再渐增绝对值并转镜头。检查凹凸方向和眼睑边界，降低步数后实测近景台阶与 GPU 成本。本节的透视是眼球内部视差。","tip":"将 Height Ratio 归零，确认虹膜边界正确。核对高度通道，再从小幅度恢复视差。斜视时检查眼睑穿帮和近景台阶，单独评估采样成本。"},{"p":13,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=13","title":"眉毛细化","duration":"11:52","goal":"检查侧脸、抬眉与遮挡","keys":"刘海遮眼 刘海遮眉 眉毛被挡 眉毛透发 眉睫 透眉 穿帮 WPO WorldPositionOffset CameraPositionWS","task":"刘海遮住眉眼。请区分眉片位移和局部透发，说明如何保留深度测试并检查侧脸穿帮。","clips":[{"clock":"06:45","t":405,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=13&t=405","note":"眉毛材质里相机位置减去绝对世界位置。"},{"clock":"08:36","t":516,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=13&t=516","note":"材质已改半透明，位移方向经归一化和乘法，另为透明度添加 Depth Fade。"},{"clock":"08:52","t":532,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=13&t=532","note":"实例里在侧前方近景调整 Offset。"},{"clock":"09:48","t":588,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=13&t=588","note":"白板以多条视线和轮廓交点示意相交区域。"}],"practice":"先让眉片沿视线轻微靠近相机，再用深度淡化柔化交界。分别检查眉头、眉尾和侧脸，不能用全局关闭深度测试解决遮挡。","tip":"把眉片 Offset 从 0 开始沿视线微调，再用 DepthFade 检查交界。观察正面、侧面与眨眼。完全遮挡时另查发片覆盖，视差无法解决遮眉。"},{"p":14,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=14","title":"刘海阴影","duration":"18:53","goal":"扫光检查额头投影与脸部明暗重叠","keys":"刘海遮眼 刘海投影 发影 额头过黑 阴影叠黑 SceneColor SceneDepth HSV","task":"刘海下的额头过黑。请区分阴影覆盖和距离淡出，列出检查双重压暗与半透明排序的步骤。","clips":[{"clock":"08:44","t":524,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=14&t=524","note":"画面中作者展示自己的知乎说明，重点是转动后阴影仍留在脸和头发范围，阴影颜色跟随背后的表面。"},{"clock":"14:46","t":886,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=14&t=886","note":"细节面板显示表面域、半透明、无光照、双面。BackHSV 参与场景颜色处理。"},{"clock":"15:04","t":904,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=14&t=904","note":"刘海影材质中，屏幕 UV 同时送往 Scene Color 与 Scene Depth。上支 RGB 转 HSV 后做乘法再转回，下支将深度除以参数、饱和并反相，连到不透明度。"},{"clock":"15:33","t":933,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=14&t=933","note":"此时上支在转回 RGB 后又乘 Color_RGB，便于将背景调整和额外染色分开。"},{"clock":"16:58","t":1018,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=14&t=1018","note":"实例调色时刘海下方出现醒目的红色窄区。"}],"practice":"先用高对比色定位覆盖，再恢复阴影色。下支是距离衰减，不能据此推断投影形状来源。","tip":"用单色标出发影层，先查它是否落在额头。把 Scene Color 调色和 Scene Depth 淡出分开预览。转头看覆盖，拉远看衰减，检查眉睫排序。"},{"p":15,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=15","title":"等距边缘高光","duration":"33:38","goal":"固定分辨率量近远景像素宽度","keys":"边光忽宽忽窄 边光不等宽 边缘光 轮廓光 漏光 RimLight SceneTexture ScreenPosition CustomDepth","task":"边光忽宽忽窄。请画出深度邻域采样链，说明怎么在固定分辨率下量近远景的像素宽度。","clips":[{"clock":"18:09","t":1089,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=15&t=1089","note":"屏幕坐标和偏移向量相加，再取 Scene Depth。画面可见多组不同位置的深度采样。"},{"clock":"32:12","t":1932,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=15&t=1932","note":"后处理图读取 SceneTexture 的自定义模板，取 R 后送入 If。"},{"clock":"32:43","t":1963,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=15&t=1963","note":"角色组件的自定义深度已启用，示例模板值为 1。"},{"clock":"33:29","t":2009,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=15&t=2009","note":"收尾图把邻域深度变化与距离控制拆成两组，便于分开观察。"}],"practice":"先输出灰阶梯度，再加距离淡出，最后套模板。多个角色共用模板时先核查编号归属，近景明显而远景消失时先关距离项。","tip":"先看目标角色的模板范围，再看邻域深度差。关闭距离淡出，固定分辨率并拉远相机，在同一段轮廓垂直量像素。用前景遮挡检查漏光。"},{"p":16,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=16","title":"描边","duration":"16:39","goal":"检查轮廓闭合、遮挡和远景闪烁","keys":"描边太粗 描边透墙 描边闪烁 描边抖动 远景闪烁 外轮廓 轮廓线闪烁 描边断裂 断线 外扩 眼眶一圈黑 眼眶发黑 眼睛一圈黑 眼睛有黑边 黑线 内线 Outline WPO WorldPositionOffset","task":"描边太粗且远景闪烁。请区分法线外扩与屏幕空间描边，说明如何验证线宽、闭合和前景遮挡。","clips":[{"clock":"05:51","t":351,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=16&t=351","note":"顶点世界法线乘 Scale，接世界位置偏移。"},{"clock":"09:27","t":567,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=16&t=567","note":"立方体测试显示边界黑线，用于观察硬边处轮廓。"},{"clock":"14:18","t":858,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=16&t=858","note":"描边材质使用双面、遮罩和无光照，遮罩支路可见反相节点。"},{"clock":"15:32","t":932,"url":"https://www.bilibili.com/video/BV17fBFB4EFX/?p=16&t=932","note":"角色描边网格的槽位中，描边实例和排除用材质分开分配。"}],"practice":"先检查外壳面向，再检查角点法线分裂。眼眶、眉片和透明层按槽排除，仍有内线时检查局部线宽遮罩。","tip":"在副本上把法线外扩量归零再缓慢增加。先查面向和硬边裂缝，再按槽排除眼、眉与透明部件。拉远并移动镜头，观察内线和闪烁。"}];
+const $=selector=>document.querySelector(selector), all=selector=>Array.from(document.querySelectorAll(selector));
+const input=$("#query"), nav=$("nav"), article=$("article"), dialog=$("dialog");
+let active=11, promptText="", noticeTimer;
+const narrow=()=>matchMedia("(max-width:830px)").matches;
+function centerActive(){
+  const selected=nav.querySelector("[aria-current]");
+  if(narrow()&&selected)nav.scrollLeft=selected.offsetLeft-nav.offsetLeft-(nav.clientWidth-selected.clientWidth)/2;
+}
+new ResizeObserver(centerActive).observe(nav);
+function parse(raw){
+  let q=raw.trim(), parts=new Set(), t, terms=[];
+  if(q.includes("://")){
+    const url=new URL(q);
+    if(!/^(www\.|m\.)?bilibili\.com$/.test(url.hostname)||url.pathname.replace(/\/$/,"")!==new URL(rows[0].url).pathname.replace(/\/$/,""))
+      throw Error("请粘贴本课程的完整 B 站链接");
+    if(["p","t"].some(k=>url.searchParams.getAll(k).length>1)) throw Error("单个链接只能指定一集和一个时间");
+    parts.add(Number(url.searchParams.get("p")??1));
+    t=Number(url.searchParams.get("t")??0);
+  }else{
+    for(const word of q.toLowerCase().split(/\s+/)){
+      if(/^p?\d+$/.test(word)) parts.add(Number(word.replace("p","")));
+      else if(/^\d+:\d\d$/.test(word)){
+        if(t!==undefined) throw Error("一次只能指定一个时间");
+        const [m,s]=word.split(":").map(Number);
+        if(s>=60) throw Error("秒数应小于 60");
+        t=m*60+s;
+      }else if(word) terms.push(word);
+    }
+  }
+  if([...parts].some(p=>!rows[p-1])) throw Error("请使用 P1 至 P16");
+  if(t!==undefined){
+    if(parts.size>1) throw Error("带时间时只能指定一集，请分开查询");
+    const [p]=parts;
+    if(!p) throw Error("请带上分集号，如 P14 15:04");
+    const [m,s]=rows[p-1].duration.split(":").map(Number);
+    if(!Number.isInteger(t)||t<0||t>m*60+s) throw Error("时间超出本集时长");
+  }
+  return {parts,t,terms};
+}
+function render(preferred){
+  let matches=[], t, error="";
+  try{
+    const query=parse(input.value);
+    t=query.t;
+    matches=rows.filter(r=>{
+      const combined=[r.title,r.goal,r.task,r.keys,r.practice,...r.clips.map(c=>c.note)].join("").toLowerCase().replace(/\s/g,"");
+      return (!query.parts.size||query.parts.has(r.p))&&query.terms.every(w=>combined.includes(w));
+    });
+  }catch(e){error=e instanceof TypeError?"请粘贴完整链接":e.message}
+  const item=matches.find(r=>r.p===preferred)||matches[0];
+  active=item?.p;
+  nav.replaceChildren();
+  $("#error").textContent=item?"":error||"没有匹配的分集。可用空格拆词（如 描边 闪烁），或试试 P14 15:04。";
+  $("#count").textContent=matches.length+" 集";
+  article.hidden=!item;
+  for(const b of all(".chips button")) b.classList.toggle("active",b.textContent===input.value);
+  for(const b of all(".swatch button")){
+    if(Number(b.dataset.p)===active) b.setAttribute("aria-current","true");
+    else b.removeAttribute("aria-current");
+  }
+  if(!item) return;
+  for(const r of matches){
+    const button=document.createElement("button");
+    button.className="topic";
+    button.innerHTML='<small></small><span></span><span class="duration"></span>';
+    button.children[0].textContent="P"+r.p;
+    button.children[1].textContent=r.title;
+    button.children[2].textContent=r.duration;
+    if(item===r) button.setAttribute("aria-current","true");
+    button.onclick=()=>{render(r.p);nav.querySelector("[aria-current]").focus({preventScroll:true})};
+    nav.append(button);
+  }
+  centerActive();
+  $("#part").textContent="P"+active;
+  $("#name").textContent=item.title;
+  $("#time").textContent=item.duration;
+  $("#video").href=item.url;
+  $("#goal").textContent=item.goal;
+  $("#exercise").textContent=item.practice;
+  $("#tip").textContent=item.tip;
+  $("details").open=false;
+  const nearest=t===undefined?null:item.clips.reduce((a,b)=>Math.abs(a.t-t)<=Math.abs(b.t-t)?a:b);
+  $("#notes").textContent=nearest?"原片回看 · 最近采样点 "+nearest.clock:"原片回看";
+  const list=$(".clips");
+  list.replaceChildren();
+  for(const clip of item.clips){
+    const li=document.createElement("li"), a=document.createElement("a");
+    a.innerHTML='<svg class="i"><use href="#play"/></svg>';
+    a.append(clip.clock);
+    a.href=clip.url;
+    a.target="_blank";a.rel="noopener";
+    if(clip===nearest) li.className="selected";
+    const text=document.createElement("span");
+    text.textContent=clip.note;
+    li.append(a,text);
+    list.append(li);
+  }
+  promptText="$blender-anime:ue5 参考 P"+active+(nearest?" "+nearest.clock:"")+"《"+item.title+"》。"+item.task;
+  $("#prompt").title=promptText;
+}
+input.oninput=()=>render(input.value?undefined:11);
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&document.activeElement===input&&active&&!e.isComposing){
+    const target=$(".selected a")||$("#video");
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:"center"});
+  }
+  if(e.key==="/"&&!dialog.open&&document.activeElement!==input){e.preventDefault();input.focus()}
+  if(e.key==="Escape"&&!dialog.open&&input.value){input.value="";render(11)}
+});
+for(const b of all(".chips button")) b.onclick=()=>{input.value=input.value===b.textContent?"":b.textContent;render(input.value?undefined:11)};
+for(const b of all(".swatch button")) b.onclick=()=>{input.value="";render(Number(b.dataset.p))};
+function show(title,help,value){
+  $("#dialogTitle").textContent=title;
+  $("#help").textContent=help;
+  $("textarea").value=value;
+  $("#copyText").hidden=false;
+  $("#copyText").style.display="";
+  dialog.showModal();
+}
+$("#install").onclick=()=>show("安装 Codex 插件","在支持插件的 Codex CLI 终端依次运行以下联网命令。安装后开启新会话，粘贴所选分集的提示。","codex plugin marketplace add lan23333/ue5-anime-skills\ncodex plugin add ue5-anime@lan23333-ue5");
+$("#close").onclick=()=>dialog.close();
+async function copy(text,commands){
+  try{
+    await navigator.clipboard.writeText(text);
+    if(dialog.open) dialog.close();
+    $("#toast").textContent=commands?"安装命令已复制":"提示已复制，可粘贴到 Codex";
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(()=>$("#toast").textContent="",2400);
+  }catch{
+    if(!dialog.open) show("Codex 提示","",text);
+    $("#help").textContent="浏览器未允许自动复制，请手动复制下方文字。";
+    $("#copyText").style.display="none";
+    $("textarea").select();
+  }
+}
+$("#prompt").onclick=()=>copy(promptText,false);
+$("#copyText").onclick=()=>copy($("textarea").value,true);
+render(active);
+// Orthographic spheres with illustrative lighting in display space, independent of UE.
+const {sqrt,sin,cos,atan2,abs,exp,max,min,pow}=Math;
+const clamp=x=>max(0,min(1,x));
+const smooth=x=>clamp(x)**2*(3-2*clamp(x));
+const bell=x=>exp(-x*x);
+const light=$("#light"), band=$("#band"), edge=$("#edge"), stage=$("#stage");
+
+function shade(canvas,kind,fast){
+  const width=canvas.clientWidth;
+  const size=Math.round(min(fast?184:512,width*(fast?1:2)));
+  if(!size)return;
+  canvas.width=canvas.height=size;
+  const ctx=canvas.getContext("2d"), pixels=ctx.createImageData(size,size), data=pixels.data;
+  const radius=size*.467, stroke=Number(edge.value)*size/width;
+  const angle=light.value*Math.PI/180, spread=band.value/100;
+  const lx=sin(angle)*.79, ly=.61, lz=cos(angle)*.79;
+  const half=1/sqrt(2+2*lz), hx=lx*half, hy=ly*half, hz=(1+lz)*half;
+  for(let i=0,index=0;i<size;i++){
+    const y=(size/2-i-.5)/radius;
+    for(let j=0;j<size;j++,index+=4){
+      const x=(j+.5-size/2)/radius, d=x*x+y*y;
+      const outside=(sqrt(d)-1)*radius;
+      if(outside>stroke+.5)continue;
+      const z=sqrt(max(0,1-d)), nl=x*lx+y*ly+z*lz, nh=x*hx+y*hy+z*hz;
+      const rim=pow(1-z,3), u=atan2(x,z), v=Math.asin(clamp((1+y)/2)*2-1);
+      let r,g,b;
+      if(kind===0){
+        // Woven diffuse swatch, with a soft sheen at grazing angles.
+        const a=sin(164*u+v*40), c=sin(164*v-u*40);
+        const seed=Math.imul(i*371+j*179,2654435761);
+        const grain=(a*c*8+a*3+c*3+(seed^(seed>>>15))*6e-9)*min(1,z*3);
+        const tone=.55*smooth((nl+.14)/.26)+.45*clamp(nl);
+        const glow=pow(max(nh,0),20-16*spread)*26;
+        const fuzz=rim*85+max(0,-y-.52)*32;
+        r=147+99*tone+glow+fuzz+grain;
+        g=57+77*tone+glow+fuzz+grain;
+        b=73+29*tone+glow+fuzz+grain;
+      }else if(kind===1){
+        // Offset meridians group strands. The band follows the view-light half vector.
+        const s=u+.44*y+.105*sin(y*4.2)+.035*sin(8*u+y*3);
+        const lock=sin(s*18.5+sin(s*9)*2.1), strand=sin(s*53.6+.28*sin(s*71));
+        const fine=sin(s*150.3+sin(s*33)*3);
+        const turn=.13*lock+.045*strand;
+        const shift=.055*lock+.022*strand+.006*fine;
+        const a=y-hy*z/hz-.06-x*lx*.18-shift;
+        const tone=.38*clamp(nl)+.62*smooth((nl+turn-.04)*25);
+        const glint=clamp(nh*1.22-.12+.14*strand+turn+.033*fine);
+        const w=.027+.22*spread;
+        const spec=(.58*smooth((w-abs(a))/.018)+.35*bell(a/(w*1.45))
+                  +.28*bell((a+.245)/(.018+spread*.038)))*glint;
+        const sheen=pow(max(nh,0),5);
+        const fiber=(lock*10+strand*4+fine*2-24*pow((1-lock)/2,16))*(.48+.52*tone);
+        const edgeLight=rim*83+smooth((.056-z)*60)*55;
+        const bounce=bell((y+.77)*5)*max(0,.7-nl);
+        r=26+35*tone+fiber+spec*135+sheen*25+edgeLight+bounce*29;
+        g=26+49*tone+fiber+spec*161+sheen*28+edgeLight+12*bounce;
+        b=62+112*tone+fiber+spec*68+sheen*29+edgeLight+42*bounce;
+      }else{
+        // Brushed metal reflecting a sky, floor and rectangular studio lights.
+        const rx=2*x*z, ry=2*y*z, rz=2*z*z-1;
+        const s=rx*cos(angle)-rz*sin(angle);
+        const h=ry+.18*rx+.15*s+.08;
+        const sky=smooth(h/.055), floor=clamp(-h);
+        const forward=rz*cos(angle)+rx*sin(angle);
+        const key=smooth((.21+spread*.34-abs(s+.02))/.04)*smooth((ry-.33)/.045)*smooth((forward-.44)/.04);
+        const strip=smooth((.045+spread*.08-abs(s-.52))/.035)*smooth((ry-.29)/.045)*smooth((forward-.38)/.04);
+        const glow=pow(max(nh,0),32)*90;
+        const reflection=sky*(137+66*h)+(1-sky)*(29+115*floor)+rim*93;
+        const shade=reflection+key*121+strip*112+glow+42*bell((h+.72)/.065)+70*bell((h-.08)/.09);
+        r=shade*.85+10*floor;
+        g=shade*.93+11;
+        b=shade+30-14*floor;
+      }
+      const ink=stroke?clamp(.5+outside):0;
+      data[index]=r*(1-ink)+18*ink;
+      data[index+1]=g*(1-ink)+26*ink;
+      data[index+2]=b*(1-ink)+54*ink;
+      data[index+3]=255*clamp(.5+stroke-outside);
+    }
+  }
+  ctx.putImageData(pixels,0,0);
+}
+
+let drawID,finish;
+function paint(fast=false){
+  clearTimeout(finish);
+  cancelAnimationFrame(drawID);
+  drawID=requestAnimationFrame(()=>{
+    stage.style.setProperty("--cast",(-light.value*.18)+"%");
+    for(const slider of [light,band,edge]){
+      slider.style.setProperty("--fill",100*(slider.value-slider.min)/(slider.max-slider.min)+"%");
+      slider.nextElementSibling.textContent=slider.value+(slider===light?"°":slider===band?"%":"px");
+    }
+    all("canvas").forEach((canvas,i)=>shade(canvas,i,fast));
+    if(fast)finish=setTimeout(()=>paint(),110);
+  });
+}
+for(const slider of [light,band,edge]) slider.oninput=()=>paint(true);
+$("#reset").onclick=()=>{
+  for(const slider of [light,band,edge])slider.value=slider.defaultValue;
+  paint();
+};
+let drag;
+stage.onpointerdown=e=>{
+  if(e.target.closest("button")||e.button!==0)return;
+  drag=[e.clientX,Number(light.value)];
+  stage.setPointerCapture(e.pointerId);
+};
+stage.onpointermove=e=>{
+  if(!drag||!stage.hasPointerCapture(e.pointerId))return;
+  light.value=drag[1]+(e.clientX-drag[0])*270/stage.clientWidth;
+  paint(true);
+};
+stage.onlostpointercapture=()=>{drag=null;paint()};
+new ResizeObserver(()=>paint()).observe(stage);
+paint();
+
+</script>
+</body>
+</html>

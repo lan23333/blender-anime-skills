@@ -21,3 +21,10 @@ description: "在 Blender、BodyPaint 3D 或分层绘图工具中制作、修改
 交付实际改过的贴图、工程和可用的源图层。重新载入，检查接缝、远景和未修改区域。笔刷与投射见[分部位画法](references/surface.md)。[课程参考](../guide/references/lookup.md)按需查看。
 
 验收贴图时按[交付验收](../review/SKILL.md)回读交付文件，在目标光照与镜头下检查接缝和颜色。
+
+
+## 专项工具
+
+先核对当前工程和用户指定的交付目标。
+
+按任务选择 [hand-painted-style](../../library/skills/hand-painted-style/GUIDE.md)、[texture-workflow](../../library/skills/texture-workflow/GUIDE.md)。以 Blender Anime 的角色规范和用户要求为准。外部文档中的 skills/ 路径相对于插件的 library/，SKILL.md 已改为 GUIDE.md。独立脚本路径相对于各自指南。用 python -B skills/blender-core/scripts/run_in_blender.py --list 查可用工具。
