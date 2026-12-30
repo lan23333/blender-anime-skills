@@ -29,7 +29,7 @@ class UpdateTests(unittest.TestCase):
             self.assertIn("Local edit", warnings[0])
 
     def test_package(self):
-        self.assertEqual(len(list(up.PLUGIN.glob("skills/*/SKILL.md"))), 13)
+        self.assertEqual(len(list(up.PLUGIN.glob("skills/*/SKILL.md"))), 14)
         self.assertEqual(len(list(up.PLUGIN.glob("library/skills/*/GUIDE.md"))), 14)
         for repo in up.SOURCES:
             for path, key in up.mapping(repo):

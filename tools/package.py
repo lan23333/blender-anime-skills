@@ -13,6 +13,8 @@ PLUGIN = ROOT / "plugins" / "blender-anime"
 DIST = ROOT / "dist"
 MARKET = ".agents/plugins/marketplace.json"
 TOOLS = {
+    "skills/neck/scripts/neck_profile.py": "neck",
+    "skills/corrections/scripts/gnm_body.py": "corrections",
     "skills/corrections/scripts/contact_trace.py": "corrections",
     "skills/corrections/scripts/section_profile.py": "corrections",
     "skills/corrections/scripts/rig_audit.py": "corrections",
@@ -52,7 +54,7 @@ def check_plugin(files):
     tasks, _ = json.JSONDecoder().raw_decode(catalog.partition("const tasks=")[2])
     titles, _ = json.JSONDecoder().raw_decode(catalog.partition("const jobTitles=")[2])
     engine = runpy.run_path(str(PLUGIN / "skills/guide/scripts/find_lesson.py"))
-    skills = [*engine["TOPICS"], "review", "turnaround", "corrections"]
+    skills = [*engine["TOPICS"], "review", "turnaround", "corrections", "neck"]
     sections = {"all", *skills}
     require(set(topics) == set(tasks) == set(titles) == sections, "Task list mismatch")
     chapters, _ = json.JSONDecoder().raw_decode(catalog.partition("const chapters=")[2])
@@ -70,6 +72,8 @@ def check_plugin(files):
     for query in ("脸太尖", "嘴唇太厚", "笑起来嘴角夹住"):
         require([hit["path"] for hit in search(query, limit=1)] ==
                 ["skills/turnaround/references/jaw-lips.md"], query)
+    for query in ("接脖子", "脖子先鼓再收", "喉咙有道线", "转头时颈部裂开"):
+        require(search(query, limit=1)[0]["skill"] == "neck", query)
     arm = "skills/character/references/arm-anatomy.md"
     for query in ("手臂像面条", "屈肘塌陷", "手腕反折", "前臂截面"):
         require([hit["path"] for hit in search(query, limit=1)] == [arm], query)

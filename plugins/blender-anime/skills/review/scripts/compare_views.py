@@ -13,6 +13,7 @@ import zlib
 
 VIEWS = {"front": "正面", "side": "侧面", "back": "背面", "quarter": "四分之三",
          "top": "顶视", "bottom": "底视"}
+CLAY = {"soft": "柔光", "left": "左侧光", "right": "右侧光", "high": "顶光"}
 
 
 def png(path):
@@ -68,15 +69,27 @@ def report(path, views):
         if type(inside.get(view)) is not bool:
             raise ValueError(f"Missing or invalid bounds_inside for {view} in {path.name}")
     result = dict(name=path.name, sha256=hashlib.sha256(raw).hexdigest(), frame=frame,
+                  front_axis=fr.get("front_axis", "-Y"), clay=None,
                   center=center, ortho_scale=scale, size=size, bounds_inside={v: inside[v] for v in views})
     if "artifacts" in doc:
         artifacts = doc["artifacts"]
         source = artifacts["source_sha256"]
-        previews = {v: artifacts["previews_sha256"][v] for v in views}
+        if "clay" in artifacts:
+            clay = artifacts["clay"]
+            if not isinstance(clay, dict) or set(clay.get("camera_azimuth_elevation_diameter_deg", {})) != set(CLAY):
+                raise ValueError(f"Incomplete clay lighting setup in {path.name}")
+            result["clay"] = clay
+            result["bounds_inside"] = {stem: inside[stem.split("-")[0]] for stem in lighting_labels(views)}
+        previews = {v: artifacts["previews_sha256"][v] for v in result["bounds_inside"]}
         if not all(re.fullmatch("[0-9a-f]{64}", digest) for digest in (source, *previews.values())):
             raise ValueError(f"Invalid artifact SHA-256 in {path.name}")
         result.update(source_sha256=source, previews_sha256=previews)
     return result
+
+
+def lighting_labels(views):
+    return {(v if light == "soft" else f"{v}-{light}"): f"{VIEWS[v]} · {title}"
+            for v in views for light, title in CLAY.items()}
 
 
 def build(opt):
@@ -104,14 +117,19 @@ def build(opt):
         for label, record in zip(("旧版", "新版"), reports):
             if "source_sha256" not in record:
                 notes.append(f"{label}报告无摘要，无法确认图片批次与源工程。")
-        for key in ("center", "ortho_scale", "size", "frame"):
+        for key in ("center", "ortho_scale", "size", "frame", "front_axis", "clay"):
             if reports[0][key] != reports[1][key]:
-                raise ValueError(f"Different {key}. Re-render with --match, --frame and --size.")
+                raise ValueError(f"Different {key}. Match camera, frame, resolution and lighting on both versions.")
     else:
         notes.append("无报告，仅核对图片尺寸。机位、帧与画幅覆盖待确认。")
 
+    labels = {v: VIEWS[v] for v in views}
+    if reports and reports[0]["clay"]:
+        labels = lighting_labels(views)
+    elif not reports and any((folder / f"{v}-left.png").exists() for v in views for folder in folders):
+        notes.append("仅显示基础图。提供两份白模报告后可核对并展示四种光照。")
     images = {}
-    for view in views:
+    for view in labels:
         pair = [png(folder / (view + ".png")) for folder in folders]
         width, height = pair[0]["size"]
         if pair[1]["size"] != (width, height):
@@ -121,10 +139,10 @@ def build(opt):
         for label, record, image in zip(("旧版", "新版"), reports, pair):
             if "previews_sha256" in record and record["previews_sha256"][view] != image["sha256"]:
                 raise ValueError(f"PNG SHA-256 mismatch: {view} in {record['name']}")
-            if not record["bounds_inside"][view]:
+            if view in VIEWS and not record["bounds_inside"][view]:
                 notes.append(f"{VIEWS[view]}{label}包围盒超出画幅，请检查裁切。")
         images[view] = pair
-    return dict(views={v: VIEWS[v] for v in views}, images=images, reports=reports,
+    return dict(views=labels, images=images, reports=reports,
                 reference=png(opt.reference) if opt.reference else None, notes=notes)
 
 

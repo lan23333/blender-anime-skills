@@ -1,6 +1,6 @@
 ---
 name: corrections
-description: "在 Blender 复查和修正已有动漫角色的人体比例、肌肉走向与动态体积，检查骨架层级、绑骨与蒙皮权重，排查穿甲后手腕折弯、双持握枪、跑姿、收枪滑步和跳跃落地问题。适合按反馈逐项返修或专项检查。"
+description: "在 Blender 用 GNM Body 做四肢对照，复查和修正已有动漫角色的人体比例、肌肉走向与动态体积，检查骨架层级、绑骨与蒙皮权重，排查穿甲后手腕折弯、双持握枪、跑姿、收枪滑步和跳跃落地问题。适合按反馈逐项返修或专项检查。"
 ---
 
 # 把反馈还原到具体部位和出错时刻
@@ -18,6 +18,8 @@ description: "在 Blender 复查和修正已有动漫角色的人体比例、肌
 - **站姿、走跑、跳跃或转接异常**。按[重心、摆臂和接触时序](references/locomotion.md)区分循环本身、过渡叠加和运行时修正。只做 Blender 任务时在场景里复现。
 
 ## 复用检查工具
+
+有 Google GNM Body 时按[四肢对照](references/gnm-body.md)检查左右差、关节段长比和姿势压缩，单列缺测截面。
 
 保存版本可用 [rig_audit.py](scripts/rig_audit.py) 查绑定和权重、[section_profile.py](scripts/section_profile.py) 测肢体截面、[contact_trace.py](scripts/contact_trace.py) 追踪鞋底标记。用法与证据边界分别见绑骨、截面和动作专项。需要快速检查已有角色时按问题只运行相关工具。复测前核对文件、动作来源、左右侧屈伸角与步相，报告里标出相同姿态的重复采样。
 

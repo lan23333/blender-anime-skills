@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blender · 头身接合与颈部验收"
+  short_description: "对齐头身与颈圈，辨别喉部线痕，用全段截面、白模多光照和动作回读检查接缝"
+  default_prompt: "$blender-anime:neck 在工程副本上把原头接到新身体，保留定稿头身比，修顺下颌到领口的弧线，交付白模多光照对比和转头复测。"

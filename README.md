@@ -1,6 +1,6 @@
 # Blender 二次元实操
 
-1.8.0 整合了 [UE5 角色着色](plugins/blender-anime/skills/ue5/SKILL.md)、14 个 Blender 技能和参考图匹配资料。保留 13 个专项入口。外部工具按需调用，不重复注册。详见[来源锁定记录](plugins/blender-anime/sources.json)和 [UE5 离线目录](plugins/blender-anime/ue5-catalog.html)。
+1.8.0 整合了 [UE5 角色着色](plugins/blender-anime/skills/ue5/SKILL.md)、14 个 Blender 技能和参考图匹配资料。现有 14 个专项入口。外部工具按需调用，不重复注册。详见[来源锁定记录](plugins/blender-anime/sources.json)和 [UE5 离线目录](plugins/blender-anime/ue5-catalog.html)。
 
 用中文让 Codex 在 Blender 里做模型、改工程、查问题。提供设定图或现有文件，说明要交付的结果。1.7.0 新增[人体与动作修正](plugins/blender-anime/skills/corrections/SKILL.md)，提供绑骨检查、四肢截面测量和[全流程复测清单](plugins/blender-anime/skills/corrections/references/pipeline.md)。
 
@@ -73,6 +73,7 @@ python -B -X utf8 skills/guide/scripts/find_task.py "眼睛看起来斜" --limit
 | [`$blender-anime:turnaround`](plugins/blender-anime/skills/turnaround/SKILL.md) | 按正侧背设定搭角色，校准脸型、五官深度和转头神态 |
 | [`$blender-anime:review`](plugins/blender-anime/skills/review/SKILL.md) | 定稿叠图、导出回读、动作接地、实机验收与独立复评 |
 | [`$blender-anime:basics`](plugins/blender-anime/skills/basics/SKILL.md) | 视图、网格、修改器和小道具 |
+| [`$blender-anime:neck`](plugins/blender-anime/skills/neck/SKILL.md) | 接合头身、修顺颈部弧线，测量完整截面并复核喉部阴影和动作接缝 |
 | [`$blender-anime:character`](plugins/blender-anime/skills/character/SKILL.md) | 头身、上肢解剖、眼眶、眉睫和表情片 |
 | [`$blender-anime:hair`](plugins/blender-anime/skills/hair/SKILL.md) | 发束截面、曲线倾斜、发辫和接缝 |
 | [`$blender-anime:wardrobe`](plugins/blender-anime/skills/wardrobe/SKILL.md) | 肩袖、衣壳、裙褶、腰结与鞋靴 |
@@ -140,4 +141,4 @@ $blender-anime:review 只读验收这份角色工程与正式导出。按最新�
 
 ## 从源码仓库打包
 
-在仓库根目录用 Python 3.10+ 运行 `python tools/package.py`，校验技能入口、目录、文件链接和课程索引，在 `dist/` 生成插件 ZIP、独立 HTML 和 SHA256SUMS.txt。修改校脸对照、上肢截面、三视图放置、工程检查或叠图脚本后，用 `python tools/package.py --sync-tools` 同步离线目录中的脚本并重新打包。
+在仓库根目录用 Python 3.10+ 运行 `python tools/package.py`，校验技能入口、目录、文件链接和课程索引，在 `dist/` 生成插件 ZIP、独立 HTML 和 SHA256SUMS.txt。修改校脸对照、颈部截面、上肢截面、三视图放置、工程检查或叠图脚本后，用 `python tools/package.py --sync-tools` 同步离线目录中的脚本并重新打包。

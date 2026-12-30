@@ -86,6 +86,36 @@ class CompareViews(unittest.TestCase):
         for file, original in old.items():
             self.assertEqual(original, file.read_bytes())
 
+    def test_clay_lighting(self):
+        lights = {"soft": [0, 12, 58], "left": [-64, 15, 13], "right": [64, 15, 13], "high": [0, 69, 18]}
+        self.doc["framing"]["front_axis"] = "+X"
+        for version in ("before", "after"):
+            folder = self.folder / version
+            hashes = {}
+            for light in lights:
+                stem = "front" if light == "soft" else "front-" + light
+                image = folder / (stem + ".png")
+                image.write_bytes(rgba())
+                hashes[stem] = hashlib.sha256(image.read_bytes()).hexdigest()
+            self.doc["artifacts"] = dict(source_sha256="c"*64, previews_sha256=hashes,
+                                         clay=dict(camera_azimuth_elevation_diameter_deg=lights))
+            (self.folder / (version + ".json")).write_text(json.dumps(self.doc), encoding="utf-8")
+        args = (*REPORTS, "--views", "front")
+        old = lights["right"]
+        lights["right"] = [33, 15, 13]
+        (self.folder / "after.json").write_text(json.dumps(self.doc), encoding="utf-8")
+        self.assertIn("Different clay", self.invoke(*args, fail=True))
+        lights["right"] = old
+        (self.folder / "after.json").write_text(json.dumps(self.doc), encoding="utf-8")
+        path = self.folder / "after/front-right.png"
+        path.write_bytes(rgba(color=b"abcd"))
+        self.assertIn("SHA-256 mismatch: front-right", self.invoke(*args, fail=True))
+        path.unlink()
+        self.invoke(*args, fail=True)
+        path.write_bytes(rgba())
+        data = self.invoke(*args)
+        self.assertEqual(list(data["images"]), ["front", "front-left", "front-right", "front-high"])
+
     def test_common_views_without_reports(self):
         (self.folder / "after/side.png").unlink()
         self.invoke("--views", "front", "side", fail=True)

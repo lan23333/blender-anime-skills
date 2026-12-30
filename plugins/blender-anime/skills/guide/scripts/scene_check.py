@@ -18,6 +18,10 @@ ANGLES = {
     "back": (0, 1, 0), "top": (0, 0, 1), "bottom": (0, 0, -1)
 }
 GEOMETRY = {"MESH", "CURVE", "SURFACE", "FONT"}
+FRONT_YAW = {"-Y": 0, "+X": 90, "+Y": 180, "-X": -90}
+# Camera-space azimuth, elevation and angular diameter in degrees.
+CLAY_LIGHTS = {"soft": (0, 12, 58), "left": (-64, 15, 13),
+               "right": (64, 15, 13), "high": (0, 69, 18)}
 
 
 def parse():
@@ -27,15 +31,21 @@ def parse():
     ap.add_argument("--out", type=Path, help="Write a new JSON file.")
     ap.add_argument("--preview-dir", type=Path, help="Create a new folder for geometry PNGs.")
     ap.add_argument("--views", nargs="+", choices=ANGLES)
+    ap.add_argument("--clay", action="store_true", help="Render four white-model lighting passes per view.")
+    ap.add_argument("--front-axis", choices=FRONT_YAW, help="Model facing direction, e.g. --front-axis=+X. Default -Y.")
     ap.add_argument("--match", type=Path, help="Keep the center and scale of a prior preview report.")
+    ap.add_argument("--detail", nargs=4, type=float, metavar=("X", "Y", "Z", "SPAN"),
+                    help="Fix a local inspection frame in world coordinates and Blender units.")
     ap.add_argument("--size", type=int, default=640, help="Square preview resolution (128..2048).")
     opt = ap.parse_args(sys.argv[sys.argv.index("--")+1:] if "--" in sys.argv else [])
     if not bpy.app.background or not bpy.data.filepath:
         ap.error("Open a saved .blend with --background and --disable-autoexec.")
     if opt.preview_dir and not opt.object:
         ap.error("Choose at least one --object explicitly for previews.")
-    if (opt.match or opt.views) and not opt.preview_dir:
-        ap.error("--match and --views require --preview-dir.")
+    if (opt.match or opt.views or opt.clay or opt.front_axis or opt.detail) and not opt.preview_dir:
+        ap.error("--match, --views, --clay, --front-axis and --detail require --preview-dir.")
+    if opt.detail and opt.match:
+        ap.error("Use --detail on the baseline and --match on subsequent versions.")
     if not 128 <= opt.size <= 2048:
         ap.error("Expected --size in 128..2048.")
     for path in (opt.out, opt.preview_dir):
@@ -131,18 +141,28 @@ def geometry(scene, objects, dg):
     return corners
 
 
-def framing(corners, ref):
-    if ref:
-        frame = json.loads(ref.read_text(encoding="utf-8"))["framing"]
+def framing(corners, opt):
+    front_axis = opt.front_axis
+    if opt.match:
+        report = json.loads(opt.match.read_text(encoding="utf-8"))
+        frame = report["framing"]
+        if "clay" in report.get("artifacts", {}):
+            opt.clay = True
+        original_axis = frame.get("front_axis", "-Y")
+        if original_axis not in FRONT_YAW or (front_axis and front_axis != original_axis):
+            raise ValueError("Incompatible --front-axis for --match")
+        front_axis = original_axis
         center = Vector(frame["center"])
         span = float(frame["ortho_scale"])
+    elif opt.detail:
+        center, span = Vector(opt.detail[:3]), opt.detail[3]
     else:
         low, high = (Vector([fn(axis) for axis in zip(*corners)]) for fn in (min, max))
         center = (low + high) * 0.5
         span = (high - low).length * 1.10
     if len(center) != 3 or not all(math.isfinite(v) for v in center) or not 0 < span < math.inf:
         raise ValueError("Invalid camera framing")
-    return center, span
+    return center, span, front_axis or "-Y"
 
 
 def sha256(path):
@@ -153,10 +173,50 @@ def sha256(path):
     return digest.hexdigest()
 
 
+def clay_setup(scene):
+    """Use an isolated scene so user lighting, shaders and compositing cannot affect the test."""
+    scene.render.engine = "CYCLES"
+    scene.cycles.samples = 16
+    scene.cycles.use_denoising = True
+    scene.cycles.max_bounces = 3
+    scene.cycles.diffuse_bounces = 2
+    scene.render.use_persistent_data = True
+    scene.render.use_compositing = False
+    scene.view_settings.look = "None"
+    scene.view_settings.exposure = 0
+    scene.view_settings.gamma = 1
+    scene.world = bpy.data.worlds.new("Neutral fill")
+    if scene.world.node_tree is None:
+        scene.world.use_nodes = True
+    bg = scene.world.node_tree.nodes.get("Background")
+    bg.inputs["Color"].default_value = (0.155, 0.155, 0.155, 1)
+    bg.inputs["Strength"].default_value = 1
+    mat = bpy.data.materials.new("Inspection white")
+    if mat.node_tree is None:
+        mat.use_nodes = True
+    bs = mat.node_tree.nodes.get("Principled BSDF")
+    bs.inputs["Base Color"].default_value = (0.76, 0.76, 0.76, 1)
+    bs.inputs["Roughness"].default_value = 0.71
+    bs.inputs["Specular IOR Level"].default_value = 0.22
+    scene.view_layers[0].material_override = mat
+    light = bpy.data.lights.new("Inspection key", "SUN")
+    light.energy = 2.7
+    lamp = bpy.data.objects.new("Inspection key", light)
+    scene.collection.objects.link(lamp)
+    settings = dict(engine=scene.render.engine, base_color=bs.inputs["Base Color"].default_value[0],
+                    roughness=bs.inputs["Roughness"].default_value,
+                    specular=bs.inputs["Specular IOR Level"].default_value,
+                    exposure=scene.view_settings.exposure, view_transform=scene.view_settings.view_transform,
+                    ambient=bg.inputs["Color"].default_value[0], energy=light.energy,
+                    camera_azimuth_elevation_diameter_deg=CLAY_LIGHTS)
+    return lamp, settings
+
+
 def previews(opt, objects, artifacts):
     scene = bpy.data.scenes.new("Geometry check")
     corners = geometry(scene, objects, bpy.context.evaluated_depsgraph_get())
-    center, span = framing(corners, opt.match)
+    center, span, front = framing(corners, opt)
+    turn = Matrix.Rotation(math.radians(FRONT_YAW[front]), 3, 'Z')
     camera = bpy.data.objects.new("Inspection", bpy.data.cameras.new("Ortho"))
     scene.collection.objects.link(camera)
     scene.camera = camera
@@ -165,34 +225,47 @@ def previews(opt, objects, artifacts):
     distance = max(span * 2, max((p-center).length for p in corners) + span, 0.1)
     camera.data.clip_start = max(0.00001, distance / 10000)
     camera.data.clip_end = distance * 4
-    scene.render.engine = "BLENDER_WORKBENCH"
     scene.render.image_settings.file_format = 'PNG'
+    scene.render.image_settings.color_mode = 'RGBA'
     scene.render.resolution_x = scene.render.resolution_y = opt.size
     scene.render.resolution_percentage = 100
     scene.render.use_stamp = False
     scene.render.film_transparent = True
     scene.view_settings.view_transform = "Standard"
-    style = scene.display.shading
-    style.light = "STUDIO"
-    style.color_type = "SINGLE"
-    style.single_color = (0.62, 0.67, 0.80)
+    if opt.clay:
+        lamp, artifacts["clay"] = clay_setup(scene)
+    else:
+        scene.render.engine = "BLENDER_WORKBENCH"
+        style = scene.display.shading
+        style.light = "STUDIO"
+        style.color_type = "SINGLE"
+        style.single_color = (0.62, 0.67, 0.80)
     opt.preview_dir.mkdir(parents=True, exist_ok=False)
     coverage = {}
-    for key in dict.fromkeys(opt.views or ("front", "side", "quarter")):
+    defaults = ("front", "side", "quarter", "back") if opt.clay else ("front", "side", "quarter")
+    for key in dict.fromkeys(opt.views or defaults):
         z = Vector(ANGLES[key]).normalized()
         x = Vector((0, 0, 1)).cross(z).normalized() if abs(z.z) < 1 else Vector((1, 0, 0))
         y = z.cross(x)
+        x, y, z = (turn @ axis for axis in (x, y, z))
         camera.matrix_world = Matrix((x, y, z)).transposed().to_4x4()
         camera.location = center + z * distance
         coverage[key] = all(abs((v-center).dot(axis)) <= span * 0.5 for v in corners for axis in (x, y))
-        target = opt.preview_dir / (key + ".png")
-        scene.render.filepath = str(target.resolve())
-        bpy.ops.render.render(scene=scene.name, write_still=True)
-        if not target.is_file():
-            raise RuntimeError(f"Missing preview: {target}")
-        artifacts["previews_sha256"][key] = sha256(target)
+        for light in CLAY_LIGHTS if opt.clay else ("soft",):
+            if opt.clay:
+                az, el, diameter = map(math.radians, CLAY_LIGHTS[light])
+                direction = (math.sin(az) * x + math.cos(az) * z) * math.cos(el) + math.sin(el) * y
+                lamp.rotation_euler = (-direction).to_track_quat('-Z', 'Y').to_euler()
+                lamp.data.angle = diameter
+            stem = key if light == "soft" else f"{key}-{light}"
+            target = opt.preview_dir / (stem + ".png")
+            scene.render.filepath = str(target.resolve())
+            bpy.ops.render.render(scene=scene.name, write_still=True)
+            if not target.is_file():
+                raise RuntimeError(f"Missing preview: {target}")
+            artifacts["previews_sha256"][stem] = sha256(target)
     return dict(center=list(center), ortho_scale=span, bounds_inside=coverage,
-                size=opt.size, geometry_only=True)
+                size=opt.size, geometry_only=True, front_axis=front)
 
 
 def main():

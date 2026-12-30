@@ -6,12 +6,22 @@
 2. 以设定中可信的尺寸或一对稳定锚点定统一比例，例如足底基线到颅顶，避开发尖和待改部位。用身体中线与地面定位，各视图仅按版面平移。先用耳根、肩线、膝位等额外锚点核验。记录比例、偏移和锚点。不要逐版自动铺满、单独拉宽压扁或挪动局部消除偏差。
 3. 先检查设定各视图自身是否同姿、同尺度、正交，左右是否镜像。标明冲突部位和采用哪一视图的依据。对透视图、缺视图或不可靠尺寸只作定性判断。切换两版与半透明叠图，看整体剪影，再看同区域裁切，标出方向、范围和可靠单位。
 
+## 白模采图与判读
+
+1. 在隔离场景保留求值后的形体、平滑法线、姿态和实际遮挡。所有待检对象统一使用中性哑光白材质，关闭颜色贴图、法线贴图、凹凸、自发光、描边和后期。透明发片会显示整张几何面，材质位移可能消失，另看成品材质确认实际边缘。
+2. 整体验收拍正面、侧面、四分之三和背面。左右不对称时补对侧。局部问题加同尺度近景，保留整体图标明位置。头模从正侧面看鼻根到鼻梁、鼻尖的转折，从斜侧核对眼睑、耳廓和嘴角。遮挡时先留原图，再隔离遮挡物补拍。
+3. 每个机位拍四张。正面柔光看整体体积，左右侧光看凸起、凹槽、接缝和夹痕，顶光看上下层遮挡。左右按画面方向命名。只切换主光方向和软硬，锁定亮度、环境补光、曝光、色彩管理、画幅、姿态和帧。[采图命令](../../guide/references/workflow.md)会记录四组参数和每张图的摘要。
+4. 同机位并排查看四图。亮暗换侧时，对照剪影、局部截面、线框或几何法线找原因。仅有阴影无法证明网格凸出。量前后差时注明共同锚点、测量轴、比例和单位。只在恢复材质后出现的异常，分查贴图、着色、透明度和描边。
+5. 复测按版本配对，旧版左光对新版左光，其他光向同理。附最能暴露问题的图和完整四图入口，保留未改区域作对照。已出图但没有查看的项目记为未测。
+
 ## 离线比对
 
-按[采图示例](../../guide/references/workflow.md)为两版都指定 `--views front side back`，第二版加 `--match before.json`。在存有两版目录的工作区运行 [compare_views.py](../scripts/compare_views.py)，下例脚本路径相对 `skills/review`，使用时可换成绝对路径。需 Python 3.10+ 标准库。
+白模验收要传入两份白模报告。工具按视角展开四种光照，核对模型朝向、相机、帧号、光照参数和每张 PNG 的摘要。缺图或条件不同时补拍。未提供报告时只比较基础图。
+
+按[采图示例](../../guide/references/workflow.md)为两版都指定 `--clay --views front side quarter back`，第二版加 `--match before.json`。在存有两版目录的工作区运行 [compare_views.py](../scripts/compare_views.py)，下例脚本路径相对 `skills/review`，使用时可换成绝对路径。需 Python 3.10+ 标准库。
 
 ```sh
-python scripts/compare_views.py --before before --after after --before-report before.json --after-report after.json --reference sheet.png --views front side back --out review.html
+python scripts/compare_views.py --before before --after after --before-report before.json --after-report after.json --reference sheet.png --views front side quarter back --out review.html
 ```
 
 两目录提供同名透明 PNG，如 `front.png`。只需两目录与新输出路径。省略视角时取共有标准视角。设定可用合并图或单视图 PNG。两份机位报告成对提供，工具核对帧号、中心、正交范围和像素尺寸。检查画幅越界提示，必要时把两版一起重采。没有报告时自行核实机位。

@@ -25,7 +25,28 @@ def check_blender(folder, src, *args, success=True):
         raise RuntimeError((result.stdout + result.stderr).decode("utf-8", "replace"))
 
 
+def check_clay(folder):
+    original = digest(SOURCE)
+    common = ["--object", MAIN, "--object", NEIGHBOR, "--size", "192", "--views", "front", "side"]
+    check_blender(folder, SOURCE, *common, "--clay", "--front-axis=+X",
+                  "--preview-dir", "clay", "--out", "clay.json")
+    check_blender(folder, SOURCE, *common, "--match", "clay.json",
+                  "--preview-dir", "matched", "--out", "matched.json")
+    expected = {v + suffix for v in ("front", "side") for suffix in ("", "-left", "-right", "-high")}
+    first, second = [json.loads((folder / (key + ".json")).read_bytes()) for key in ("clay", "matched")]
+    assert first["framing"] == second["framing"] and first["framing"]["front_axis"] == "+X"
+    assert first["artifacts"]["clay"] == second["artifacts"]["clay"]
+    for name, doc in (("clay", first), ("matched", second)):
+        hashes = {p.stem: digest(p).hex() for p in (folder / name).glob("*.png")}
+        assert set(hashes) == expected and doc["artifacts"]["previews_sha256"] == hashes
+    check_blender(folder, SOURCE, *common, "--match", "clay.json", "--front-axis=+Y",
+                  "--preview-dir", "wrong-axis", success=False)
+    assert not (folder / "wrong-axis").exists() and digest(SOURCE) == original
+    print("PASS clay lighting, preview hashes, matching axes and source preservation")
+
+
 def run(folder):
+    check_clay(folder)
     original = digest(SOURCE)
     common = ["--object", MAIN, "--object", NEIGHBOR, "--size", "320", "--views", "front", "quarter", "side"]
     check_blender(folder, SOURCE, *common, "--preview-dir", "before", "--out", "before.json")

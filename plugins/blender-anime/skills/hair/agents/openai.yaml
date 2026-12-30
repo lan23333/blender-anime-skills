@@ -1,4 +1,4 @@
 interface:
   display_name: "Blender · 发束建模与修形"
-  short_description: "制作可编辑的路径发束和发片，处理截面翻转、发根裂缝与穿插"
+  short_description: "制作分层发束和发片，处理塑料感、后发悬空、发流、高光和减面折角"
   default_prompt: "$blender-anime:hair 沿现有头部制作刘海与两条鬓发，保留可编辑路径、扁截面和独立的细束，交付工程和三视图。"

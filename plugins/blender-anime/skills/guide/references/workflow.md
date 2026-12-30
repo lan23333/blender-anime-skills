@@ -14,12 +14,18 @@ blender --background --factory-startup --disable-autoexec "source.blend" --pytho
 
 [scene_check.py](../scripts/scene_check.py) 只读源文件。没有 `--out` 时向终端打印 JSON。脚本只检查当前场景，网格计数基于原始数据。材质扫描包含组内和未连接的图像节点。`missing` 表示普通外部文件找不到，其他序列、UDIM、未保存图像等需单独确认。`data_shared` 只反映对象数据的使用者数。即使两条路径各有自己的数据，仍可能共用截面。检查 `profile_users`，它会列出文件中使用该截面的传统曲线。可见性还受集合、驱动、视图层和渲染环境影响。
 
-## 需要对比形状时固定机位
+## 模型验收固定机位拍白模
+
+每次模型验收都加 `--clay`。在独立进程用 Cycles、中性哑光白材质和固定环境补光，按[白模采图与判读](../../review/references/overlay.md)逐机位看四种光照。省略此参数只出快速工作台预览，适合取景。采图命令从 guide 目录运行。
+
+每个视角按同一画幅输出四张透明 PNG。以正面为例，`front.png` 是正面柔光，`front-left.png`、`front-right.png` 和 `front-high.png` 分别是画面左光、右光和顶光。报告内的 `artifacts.clay` 记录灯光相对相机的方位角、仰角和角直径（度）。保留报告给叠图工具核对。
+
+按模型正面方向指定 `--front-axis=+X` 等，默认朝 −Y。需要特写时另拍一组，用 `--detail X Y Z SPAN` 指定世界坐标中心及正交画幅宽度，均以 Blender 单位计。复测只用 `--match` 复用基准取景和朝向。局部图预期会裁去外部轮廓，需另查全景。若关键细节被遮住，补对侧或改用手动正交机位拍同一套四光。
 
 输入想同框的精确对象名，重复使用 `--object`。例如比较衣壳与身体要把两者一起列出。`--frame` 可用于复测指定姿势。每次使用新的报告文件和预览目录。下面用随附工程演示基准命令，实际修改时将路径与对象名换成用户资产。
 
 ```sh
-blender --background --factory-startup --disable-autoexec "../wardrobe/assets/pleats.blend" --python-exit-code 1 --python scripts/scene_check.py -- --object "03 · 同向折叠与上提" --out before.json --preview-dir before --views front side quarter bottom
+blender --background --factory-startup --disable-autoexec "../wardrobe/assets/pleats.blend" --python-exit-code 1 --python scripts/scene_check.py -- --object "03 · 同向折叠与上提" --out before.json --preview-dir before --clay --views front side quarter back bottom
 ```
 
 ## 修改时留住原件
@@ -43,7 +49,7 @@ if "FINISHED" not in result or not out.is_file():
 ## 重新打开副本
 
 ```sh
-blender --background --factory-startup --disable-autoexec "edited.blend" --python-exit-code 1 --python scripts/scene_check.py -- --object "03 · 同向折叠与上提" --match before.json --out after.json --preview-dir after --views front side quarter bottom
+blender --background --factory-startup --disable-autoexec "edited.blend" --python-exit-code 1 --python scripts/scene_check.py -- --object "03 · 同向折叠与上提" --match before.json --out after.json --preview-dir after --clay --views front side quarter back bottom
 ```
 
 - `--match` 复用基准中心和正交范围。两次用相同的对象、姿势、视角及分辨率。默认每张 640 像素，可用 `--size` 调整。`bounds_inside` 为 false 表示外包围盒超出画幅，检查实际轮廓，必要时另出自动取景图。

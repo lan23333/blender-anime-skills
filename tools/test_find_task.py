@@ -12,6 +12,42 @@ import find_task
 
 
 class FindTaskTests(unittest.TestCase):
+    def test_game_hair(self):
+        cases = [
+            ("别的游戏怎么做精细的头发", "分层搭精细头发"),
+            ("怎样做细腻的长发", "分层搭精细头发"),
+            ("头发一坨坨的", "塑料感"),
+            ("头发看上去太塑料了", "塑料感"),
+            ("后面头发悬空了", "后发悬空"),
+            ("刘海会不会太厚", "后发悬空"),
+            ("侧面看鬓发遮住眼尾", "侧面发束挡眼"),
+            ("刘海挡眼，侧脸看不清", "侧面发束挡眼"),
+            ("从侧视看不到眼睛，可能是前发", "侧面发束挡眼"),
+            ("发顶出现暗斑", "发根暗斑"),
+            ("发丝纹理方向错了", "发流 UV"),
+            ("马尾扎点露出发根截面", "扎点露茬"),
+            ("白挑染旁发片像被平切了", "扎点露茬"),
+            ("发束重导后分裂顶点数变化", "扎点露茬"),
+            ("耳后到马尾有一道黑缝", "耳后黑缝"),
+            ("发束导入后零切线", "耳后黑缝"),
+            ("LOD2 头发黑线变粗", "耳后黑缝"),
+            ("发束切线变成零向量", "耳后黑缝"),
+            ("耳后发束接头截平", "耳后接头"),
+            ("肩外两根细弧像提带", "耳后接头"),
+            ("发束减面后发生自交", "发尾折角"),
+            ("LOD2 发尾有折角", "发尾折角"),
+        ]
+        for query, title in cases:
+            with self.subTest(query=query):
+                first = find_task.search(query, limit=1)[0]
+                self.assertEqual(first["path"], "skills/hair/references/fine-hair.md")
+                self.assertIn(title, first["title"])
+        self.assertFalse(any(hit["skill"] == "hair" for hit in find_task.search("游戏开发流程")))
+        for query, owner in [("头发转头才漂移", "motion"), ("刘海遮住眼睛", "turnaround"),
+                             ("发现裙摆有折角", "wardrobe"), ("前臂UV拉伸", "uv")]:
+            with self.subTest(query=query):
+                self.assertEqual(find_task.search(query)[0]["skill"], owner)
+
     def test_actions_and_sources(self):
         cases = [
             ("全身比例和肌肉检查", "corrections", "骨盆"),
@@ -79,6 +115,29 @@ class FindTaskTests(unittest.TestCase):
                     self.assertNotIn("https://", hit["excerpt"])
                     self.assertTrue(hit["title"])
         self.assertIn("比较静置", find_task.search("裙子穿腿")[1]["excerpt"])
+
+    def test_neck(self):
+        cases = [
+            ("把头接上", "两圈如何接合"),
+            ("把原头模接到新身体", "两圈如何接合"),
+            ("脖子好像向外走了然后又往里收了", "先鼓再收"),
+            ("脖子一个粗一个细", "先鼓再收"),
+            ("头模和身体接不上", "两圈如何接合"),
+            ("转头时领口穿模", "转头裂缝"),
+            ("脖子太长了，是头小了吗", "颈长"),
+            ("正面看喉咙那有个很明显的痕迹", "一道线"),
+            ("UE5 导出后颈部裂开", "转头裂缝"),
+            ("颈部接缝在张口形态键下裂开", "转头裂缝"),
+            ("接脖子以后用白模多光照复测", "两圈如何接合"),
+        ]
+        for query, part in cases:
+            with self.subTest(query=query):
+                first = find_task.search(query, limit=1)[0]
+                self.assertEqual(first["skill"], "neck")
+                self.assertIn(part, first["title"])
+        for query in ("耳后发束接头截平", "调整头身比", "头发扫过脖子", "下巴太尖", "导出后肘部变形"):
+            matches = find_task.search(query, limit=1)
+            self.assertFalse(matches and matches[0]["skill"] == "neck", query)
 
     def test_arm_context(self):
         for query, skill in [("导出后肘部变形", "review"), ("前臂UV拉伸", "uv"),
