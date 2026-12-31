@@ -1,0 +1,42 @@
+{
+  "EL4CTEO/blender-skills": {
+    "from": "04fbfe6f4e93a9c9df623144e4ba64e43645a58b",
+    "to": "b41afe28b202d88502666979493aaf093e3fccef",
+    "reasons": [
+      "Review: skills/blender-core/SKILL.md",
+      "Review: skills/blender-core/scripts/env_report.py",
+      "Review: skills/blender-core/scripts/run_in_blender.py",
+      "Review: skills/blender-core/scripts/_bpyx.py",
+      "Review: skills/blender-hair-grooming/scripts/groom.py",
+      "Review: skills/blender-hair-grooming/scripts/_bpyx.py",
+      "Review: skills/blender-stylized-npr/scripts/_bpyx.py",
+      "Review: skills/blender-stylized-npr/scripts/toon_setup.py",
+      "Review: skills/blender-asset-qa/scripts/_bpyx.py",
+      "Review: skills/blender-asset-qa/scripts/qa_check.py",
+      "Review: skills/blender-sculpting/scripts/_bpyx.py",
+      "Review: skills/blender-retopology-uv/SKILL.md",
+      "Review: skills/blender-retopology-uv/scripts/auto_retopo.py",
+      "Review: skills/blender-retopology-uv/scripts/_bpyx.py",
+      "Review: skills/blender-retopology-uv/scripts/texel_density.py",
+      "Review: skills/blender-retopology-uv/scripts/uv_pack.py",
+      "Review: skills/blender-facial-shapekeys/scripts/_bpyx.py",
+      "Review: skills/blender-facial-shapekeys/scripts/shapekeys.py",
+      "Review: skills/blender-character-rigging/scripts/rigify_build.py",
+      "Review: skills/blender-character-rigging/scripts/stress_poses.py",
+      "Review: skills/blender-character-rigging/scripts/_bpyx.py",
+      "Review: skills/blender-character-rigging/scripts/rig_check.py",
+      "Review: skills/blender-character-rigging/scripts/bind_mesh.py"
+    ]
+  },
+  "arjun988/blender-skills": {
+    "from": "7b6c2b12b00c9774d4e504f785db32ce9761f250",
+    "to": "7867ac6d76b274f6b7fce65d53d996e4aed3ef2c",
+    "reasons": [
+      "Review: .claude/skills/references/asset-pipeline.md",
+      "Review: .claude/skills/references/mcp-tools.md",
+      "Review: .claude/skills/references/visual-match-checklist.md",
+      "Review: .claude/skills/references/reference-image-match.md",
+      "Review: .claude/skills/references/mcp-integration.md"
+    ]
+  }
+}
